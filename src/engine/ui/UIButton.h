@@ -9,6 +9,7 @@
 
 #include "UIInteractive.h"
 
+//标准按钮模版
 namespace engine::ui {
 
 	class UIButton final:public UIInteractive{
@@ -18,12 +19,14 @@ namespace engine::ui {
 
 	public:
 		UIButton(engine::core::Context& context,
-				 const std::string& normal_sprite_id,
-				 const std::string& hover_sprite_id,
-				 const std::string& pressed_sprite_id,
 				 const glm::vec2& position = {0.0f, 0.0f},
 				 const glm::vec2& size = {0.0f, 0.0f},
-				 std::function<void()> callback = nullptr);
+				 std::function<void()> callback = nullptr,
+				 const std::optional<std::string>& enter_hover_sound_id = std::nullopt,
+				 const std::optional<std::string>& enter_pressed_sound_id = std::nullopt,
+				 const std::optional<std::string>& normal_sprite_id = std::nullopt,
+				 const std::optional<std::string>& hover_sprite_id = std::nullopt,
+				 const std::optional<std::string>& pressed_sprite_id = std::nullopt);
 		~UIButton() override = default;
 
 		void clicked() override; ///< @brief 重写基类方法，当按钮被点击时调用回调函数
@@ -32,7 +35,7 @@ namespace engine::ui {
 			callback_ = std::move(callback);
 		}
 
-		std::function<void()> getCallback() const {
+		[[nodiscard]] std::function<void()> getCallback() const {
 			return callback_;
 		}
 	};

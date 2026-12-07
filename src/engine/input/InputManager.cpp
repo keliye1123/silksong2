@@ -145,7 +145,6 @@ namespace engine::input {
         spdlog::trace("初始化映射");
         actions_to_key_map_ = config -> input_mapping_;
         input_to_action_map_.clear();
-        input_to_action_map_.clear();
         action_to_states_.clear();
 
         //如果配置中没有定义鼠标按钮动作(通常不需要配置)，则添加默认映射，用于UI

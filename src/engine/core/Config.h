@@ -16,10 +16,10 @@ namespace engine::core {
     public:
         //窗口设置
         std::string windowTitle_ = "SunnyLand";
-        int windows_width = 1280;
-        int windows_height = 720;
-        int window_logical_width = 640;
-        int window_logical_height = 360;
+    	int windows_width = 1280;
+    	int windows_height = 720;
+    	int window_logical_width = 640;
+    	int window_logical_height = 360;
         bool windows_resizable = true;
 
         //图形设置

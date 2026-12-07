@@ -36,7 +36,7 @@ namespace engine::scene {
 
     	//只有游戏进行中才更新物理引擎
     	if (context_.getGameState().isPlaying()) {
-    		//先更新物理引擎
+		    //先更新物理引擎
     		context_.getPhysicsEngine().update(dt);
     		//更新相机
     		context_.getCamera().update(dt);

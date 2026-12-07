@@ -72,7 +72,7 @@ bool engine::ui::UIInteractive::handleInput(engine::core::Context &context) {
 
 void engine::ui::UIInteractive::render(engine::core::Context &context) {
 	UIElement::render(context);
-	if (!visible_) return;
+	if (!visible_ || !current_sprite_) return;
 
 	context_.getRender().drawUISprite(*current_sprite_,getScreenPosition(),size_);
 

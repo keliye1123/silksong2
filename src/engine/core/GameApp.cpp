@@ -47,10 +47,13 @@ namespace engine::core {
             input_manager_->update();
 
             handleEvents();
+        	
             update(timer_ -> getDeltaTime());
+
             render();
             
         }
+
         clean();
     }
 
@@ -85,7 +88,7 @@ namespace engine::core {
         spdlog::trace("VSync 设置为: {}", config_->vsync_enabled_ ? "Enabled" : "Disabled");
 
         //设置逻辑分辨率
-        SDL_SetRenderLogicalPresentation(renderer_,config_ -> windows_width / 2,config_ -> windows_height / 2,SDL_LOGICAL_PRESENTATION_LETTERBOX);
+        SDL_SetRenderLogicalPresentation(renderer_,config_ -> window_logical_width,config_ -> window_logical_height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
         spdlog::trace("SDL_Init成功");
         return true;
     }
@@ -115,7 +118,7 @@ namespace engine::core {
 
     bool GameApp::initCamera() {
         try {
-            camera_ = std::make_unique<render::Camera>(glm::vec2{0,0},glm::vec2{config_ -> windows_width / 2,config_ -> windows_height / 2});
+            camera_ = std::make_unique<render::Camera>(glm::vec2{0,0},glm::vec2{config_ -> window_logical_width,config_ -> window_logical_height});
         }catch (std::exception& e) {
             spdlog::error("初始化相机失败:{}",e.what());
             return false;

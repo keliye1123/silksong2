@@ -64,6 +64,8 @@ namespace engine::core {
             windows_width = config.value("width",windows_width);
             windows_height = config.value("height",windows_height);
             windows_resizable = config.value("resizable",windows_resizable);
+        	window_logical_width = config.value("logical_width",window_logical_width);
+        	window_logical_height = config.value("logical_height",window_logical_height);
         }
 
         if (j.contains("graphics")) {
@@ -80,6 +82,7 @@ namespace engine::core {
         }
         if (j.contains("audio")) {
             const auto& config = j["audio"];
+        	//保存音量配置
             // TODO
         }
         if (j.contains("input_mapping") && j["input_mapping"].is_object()) {

@@ -45,7 +45,7 @@ bool engine::scene::LevelLoader::levelLoader(const std::string &map_path, Scene 
     tile_size_ = glm::ivec2(json_data.value("tilewidth",0),json_data.value("tileheight",0));
 
 
-    //4.加载tileset数据
+    //4.加载tileset数据（图块集数据）
     if (json_data.contains("tilesets") && json_data["tilesets"].is_array()) {
         for (const auto& tileset_json : json_data["tilesets"]) {
             if (!tileset_json.contains("source") || !tileset_json["source"].is_string() ||

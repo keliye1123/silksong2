@@ -1,0 +1,47 @@
+{
+    "audio": null,
+    "graphics": {
+        "vsync": true
+    },
+    "input_mappings": {
+        "attack": [
+            "k",
+            "MouseLeft"
+        ],
+        "jump": [
+            "J",
+            "Space"
+        ],
+        "move_down": [
+            "S",
+            "Down"
+        ],
+        "move_left": [
+            "A",
+            "Left"
+        ],
+        "move_right": [
+            "D",
+            "Right"
+        ],
+        "move_up": [
+            "W",
+            "Up"
+        ],
+        "pause": [
+            "P",
+            "Escape"
+        ]
+    },
+    "performance": {
+        "fps": 120
+    },
+    "windows": {
+        "height": 720,
+        "resizable": true,
+        "title": "SunnyLand",
+        "width": 1280,
+        "logical_height": 720,
+        "logical_width": 1280
+    }
+}
