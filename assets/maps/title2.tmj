@@ -58,10 +58,10 @@
          "name":"effect",
          "objects":[
                 {
-                 "gid":16,
+                 "gid":4,
                  "height":32,
                  "id":43,
-                 "name":"",
+                 "name":"left1",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -71,10 +71,10 @@
                  "y":390
                 }, 
                 {
-                 "gid":16,
+                 "gid":4,
                  "height":32,
                  "id":73,
-                 "name":"",
+                 "name":"left5",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -84,10 +84,10 @@
                  "y":590
                 }, 
                 {
-                 "gid":16,
+                 "gid":4,
                  "height":32,
                  "id":74,
-                 "name":"",
+                 "name":"left4",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -97,10 +97,10 @@
                  "y":540
                 }, 
                 {
-                 "gid":16,
+                 "gid":4,
                  "height":32,
                  "id":75,
-                 "name":"",
+                 "name":"left3",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -110,10 +110,10 @@
                  "y":488
                 }, 
                 {
-                 "gid":16,
+                 "gid":4,
                  "height":32,
                  "id":76,
-                 "name":"",
+                 "name":"left2",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -123,10 +123,10 @@
                  "y":439
                 }, 
                 {
-                 "gid":27,
+                 "gid":15,
                  "height":32,
                  "id":48,
-                 "name":"",
+                 "name":"right5",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -136,10 +136,10 @@
                  "y":590
                 }, 
                 {
-                 "gid":27,
+                 "gid":15,
                  "height":32,
                  "id":70,
-                 "name":"",
+                 "name":"right4",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -149,10 +149,10 @@
                  "y":540
                 }, 
                 {
-                 "gid":27,
+                 "gid":15,
                  "height":32,
                  "id":71,
-                 "name":"",
+                 "name":"right3",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -162,10 +162,10 @@
                  "y":488
                 }, 
                 {
-                 "gid":27,
+                 "gid":15,
                  "height":32,
                  "id":72,
-                 "name":"",
+                 "name":"right2",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -175,10 +175,10 @@
                  "y":439
                 }, 
                 {
-                 "gid":27,
+                 "gid":15,
                  "height":32,
                  "id":77,
-                 "name":"",
+                 "name":"right1",
                  "opacity":1,
                  "rotation":0,
                  "type":"",
@@ -202,7 +202,7 @@
          "name":"ref",
          "opacity":0.4,
          "type":"imagelayer",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }],
@@ -219,10 +219,6 @@
         }, 
         {
          "firstgid":4,
-         "source":"effect.tsj"
-        }, 
-        {
-         "firstgid":16,
          "source":"effect.tsj"
         }],
  "tilewidth":60,

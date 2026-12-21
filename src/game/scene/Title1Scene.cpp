@@ -13,6 +13,7 @@
 #include "../../engine/core/GameState.h"
 #include "../../engine/ui/UIManager.h"
 #include "../../engine/audio/AudioPlayer.h"
+#include "../../engine/object/GameObject.h"
 
 game::scene::Title1Scene::Title1Scene(engine::scene::SceneManager &scene_manager,
                                       engine::core::Context &context)
@@ -80,20 +81,30 @@ void game::scene::Title1Scene::createUI() {
 
 void game::scene::Title1Scene::onStartGameClick() {
 	spdlog::error("按下开始按钮");
+	findGameObjectByName("left1")->getComponent<engine::component::AnimationComponent>()->playAnimation("left");
+	findGameObjectByName("right1")->getComponent<engine::component::AnimationComponent>()->playAnimation("right");
 }
 
 void game::scene::Title1Scene::onAudioClick() {
 	spdlog::error("按下Audio按钮");
+	findGameObjectByName("left2")->getComponent<engine::component::AnimationComponent>()->playAnimation("left");
+	findGameObjectByName("right2")->getComponent<engine::component::AnimationComponent>()->playAnimation("right");
 }
 
 void game::scene::Title1Scene::onKeyboardClick() {
 	spdlog::error("按下Keyboard按钮");
+	findGameObjectByName("left3")->getComponent<engine::component::AnimationComponent>()->playAnimation("left");
+	findGameObjectByName("right3")->getComponent<engine::component::AnimationComponent>()->playAnimation("right");
 }
 
 void game::scene::Title1Scene::onChangeThemeClick() {
 	spdlog::error("按下ChangeTheme按钮");
+	findGameObjectByName("left4")->getComponent<engine::component::AnimationComponent>()->playAnimation("left");
+	findGameObjectByName("right4")->getComponent<engine::component::AnimationComponent>()->playAnimation("right");
 }
 
 void game::scene::Title1Scene::onQuitGameClick() {
 	spdlog::error("按下QuitGame按钮");
+	findGameObjectByName("left5")->getComponent<engine::component::AnimationComponent>()->playAnimation("left");
+	findGameObjectByName("right5")->getComponent<engine::component::AnimationComponent>()->playAnimation("right");
 }

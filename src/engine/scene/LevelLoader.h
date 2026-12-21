@@ -70,6 +70,8 @@ namespace engine::scene {
 
         //解析地图路径，解析json文件中的地图路径
         std::string resolvePath(const std::string& relative_path,const std::string& file_path);
+
+    	bool isAnimationObject(int gid);
     };
 }
 

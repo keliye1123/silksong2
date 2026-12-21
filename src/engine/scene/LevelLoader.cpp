@@ -190,120 +190,203 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         		scene.addGameObject(std::move(game_object));
         	}
         }else {
-            auto tile_info = getTileInByGid(gid);
-            if (tile_info.sprite.getSourceID().empty()) {
-                spdlog::error("gid为{}的瓦片没有图像纹理",gid);
-                continue;
-            }
 
-            auto pos = glm::vec2(object.value("x",0.0f),object.value("y",0.0f));
-            auto dst_size = glm::vec2(object.value("width",0.0f),object.value("height",0.0f));
-            pos = glm::vec2(pos.x, pos.y - dst_size.y);
+        	//判断该对象所处的图块集是否为动画类
+        	if (isAnimationObject(gid)) {
+        		//获取图块集对象
+        		auto tileset_it = tileset_data_.upper_bound(gid);
+        		--tileset_it;
+        		const auto& tileset = tileset_it -> second;
+        		auto local_id = gid - tileset_it->first;        //获取瓦片在图块集中的局部ID
 
-            auto rotation = object.value("rotation",0.0f);
-            auto src_size_opt = tile_info.sprite.getSrcRect();
-            if (!src_size_opt) {
-                spdlog::error("gid为：{}没有源矩形",gid);
-                continue;
-            }
-            auto src_size = glm::vec2(src_size_opt -> w,src_size_opt -> h);
-            auto scale = dst_size / src_size;
+        		const std::string file_path = tileset.value("file_path","");
+        		if (file_path.empty()) {
+        			spdlog::error("fileset文件：{}缺少file_path属性",tileset_it -> first);
+        			return;
+        		}
 
-            const std::string& object_name = object.value("name","");
+        		//获取图片路径
+        		auto texture_id = resolvePath(tileset["image"].get<std::string>(),file_path);
 
-            auto game_object = std::make_unique<object::GameObject>(object_name);
-            game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
-            game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(tile_info.sprite));
+        		//根据坐标确定源矩形(动画的初始位置一定为（0,0）)
+        		SDL_FRect texture_rect = {
+        			0.0f,
+					0.0f,
+					tileset.value("tilewidth",0.0f),
+					tileset.value("tileheight",0.0f)
+				};
+        		render::Sprite sprite(texture_id,texture_rect);
+        		auto tile_type = getTileTypeById(tileset,local_id);
 
-            //获取瓦片json信息
-            auto tile_json = getTileJsonByGid(gid);
+        		auto pos = glm::vec2(object.value("x",0.0f),object.value("y",0.0f));
+        		auto dst_size = glm::vec2(object.value("width",0.0f),object.value("height",0.0f));
+        		pos = glm::vec2(pos.x, pos.y - dst_size.y);
+        		auto rotation = object.value("rotation",0.0f);
 
-            //获取碰信息：如果是solid类型，则添加物理组件图片源矩形为碰撞盒
-            if (tile_info.type == component::TileType::SOLID) {
-                auto collider = std::make_unique<engine::physics::AABBCollider>(src_size);
-                game_object -> addComponent<engine::component::ColliderComponent>(std::move(collider));
-                //物理组件不受重力影响
-                game_object -> addComponent<engine::component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),false);
-                //设置标签方便物理引擎检索
-                game_object -> setTag("solid");
-            }
-            //如果非SOLID类型，检查自定义碰撞盒是否存在
-            else if (auto rect = getColliderRect(tile_json);rect) {
-                auto collider = std::make_unique<engine::physics::AABBCollider>(glm::vec2{rect -> w,rect ->h});
-                game_object -> addComponent<component::ColliderComponent>(std::move(collider));
-                auto* cc = game_object -> getComponent<component::ColliderComponent>();
-                cc -> setOffset(glm::vec2{rect -> x,rect -> y});
-
-                    spdlog::error("player");
-
-                //物理组件，默认不受重力影响
-                game_object -> addComponent<engine::component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),false);
-            }
-
-            //获取标签信息
-            auto tag = getTileProperty<std::string>(tile_json,"tag");
-            if (tag) {
-                game_object -> setTag(tag.value());
-            }
-        	//如果是危险瓦片，且没有手动设置标签，则自动设置为“hazard
-        	else if (tile_info.type == component::TileType::HAZARD) {
-	            game_object -> setTag("hazard");
-            }
-
-            //获取重力信息并设置
-            auto gravity = getTileProperty<bool>(tile_json,"gravity");
-            if (gravity) {
-                auto pc = game_object -> getComponent<component::PhysicsComponent>();
-                if (pc) {
-                    pc -> setUseGravity(gravity.value());
-                }else {
-                    spdlog::warn("对象：{}在设置重力信息时没有物理组件，请检查地图设置。",object_name);
-                    game_object -> addComponent<component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),gravity.value());
-                }
-            }
-
-        	//获取动画信息并设置
-        	auto anim_string = getTileProperty<std::string>(tile_json,"animation");
-        	if (anim_string) {
-        		//解析string为JSON对象
-        		nlohmann::json anim_json;
-        		try {
-        			anim_json = nlohmann::json::parse(anim_string.value());
-        		}catch (const nlohmann::json::parse_error& e) {
-        			spdlog::error("解析动画JSON字符串失败：{}",e.what());
+        		auto src_size_opt = sprite.getSrcRect();
+        		if (!src_size_opt) {
+        			spdlog::error("gid为：{}没有源矩形",gid);
         			continue;
         		}
+        		auto src_size = glm::vec2(src_size_opt -> w,src_size_opt -> h);
+        		auto scale = dst_size / src_size;
+
+        		const std::string& object_name = object.value("name","");
+
+        		auto game_object = std::make_unique<object::GameObject>(object_name);
+        		game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
+        		game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(sprite));
+
         		//添加AnimationComponent
         		auto* ac = game_object -> addComponent<component::AnimationComponent>(&scene.getContext());
-        		//添加动画到AnimationComponent
-        		addAnimation(anim_json,ac,src_size);
-        	}
+        		//遍历当前图块集中的tiles对象,每个对象作为一个Animation
+        		//一个对象占一行
+        		float y = 0;	//列坐标
+        		for (const auto& animations : tileset["tiles"]) {
+					//获取当前动画的名字
+        			auto anim_name = getTileProperty<std::string>(animations,"animationName");
 
-        	//获取音效信息并设置
-        	auto sound_string = getTileProperty<std::string>(tile_json,"sound");
-			if (sound_string) {
-				//解析string为json对象
-				nlohmann::json sound_json;
-				try {
-					sound_json = nlohmann::json::parse(sound_string.value());
-				}catch (const nlohmann::json::parse_error& e) {
-					spdlog::error("解析音效json字符串失败",e.what());
+        			//创建一个Animation对象
+        			auto animation = std::make_unique<render::Animation>(anim_name.value());
+        			//遍历数组并添加帧信息到animation对象
+        			float x = 0;	//行坐标
+        			for (const auto& frame : animations["animation"]) {
+        				//计算源矩形
+        				SDL_FRect src_rect = {
+        					x*src_size.x,
+							y*src_size.y,
+							src_size.x,
+							src_size.y
+						};
+        				//获取duration
+        				auto duration_ms = frame.value("duration",0.0f);
+        				auto duration = duration_ms / 1000.0f;
+        				//添加动画帧到 Animation
+        				animation -> addFrame(src_rect,duration);
+        				x += 1;
+        			}
+        			//将 Animation对象添加到 AnimationComponent中
+        			ac -> addAnimation(std::move(animation));
+        			y += 1;
+        		}
+        		//添加到场景
+        		scene.addGameObject(std::move(game_object));
+        	}
+        	//图块集不属于动画类
+        	else{
+        		auto tile_info = getTileInByGid(gid);
+        		if (tile_info.sprite.getSourceID().empty()) {
+        			spdlog::error("gid为{}的瓦片没有图像纹理",gid);
+        			continue;
+        		}
+
+        		auto pos = glm::vec2(object.value("x",0.0f),object.value("y",0.0f));
+				auto dst_size = glm::vec2(object.value("width",0.0f),object.value("height",0.0f));
+        		pos = glm::vec2(pos.x, pos.y - dst_size.y);
+				auto rotation = object.value("rotation",0.0f);
+
+				auto src_size_opt = tile_info.sprite.getSrcRect();
+				if (!src_size_opt) {
+					spdlog::error("gid为：{}没有源矩形",gid);
 					continue;
 				}
-				//添加AuidoComponent组件
-				auto* audio_component = game_object -> addComponent<engine::component::AudioComponent>(&scene.getContext().getAudioPlayer(),&scene.getContext().getCamera());
-				//添加音效到AudioComponent
-				addSound(sound_json,audio_component);
-			}
+				auto src_size = glm::vec2(src_size_opt -> w,src_size_opt -> h);
+				auto scale = dst_size / src_size;
 
-        	//获取生命信息并设置
-        	auto health = getTileProperty<int>(tile_json,"health");
-        	if (health) {
-        		game_object -> addComponent<engine::component::HealthComponent>(&scene.getContext(),health.value());
+				const std::string& object_name = object.value("name","");
+
+				auto game_object = std::make_unique<object::GameObject>(object_name);
+				game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
+				game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(tile_info.sprite));
+
+				//获取瓦片json信息
+				auto tile_json = getTileJsonByGid(gid);
+
+				//获取碰信息：如果是solid类型，则添加物理组件图片源矩形为碰撞盒
+				if (tile_info.type == component::TileType::SOLID) {
+					auto collider = std::make_unique<engine::physics::AABBCollider>(src_size);
+					game_object -> addComponent<engine::component::ColliderComponent>(std::move(collider));
+					//物理组件不受重力影响
+					game_object -> addComponent<engine::component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),false);
+					//设置标签方便物理引擎检索
+					game_object -> setTag("solid");
+				}
+				//如果非SOLID类型，检查自定义碰撞盒是否存在
+				else if (auto rect = getColliderRect(tile_json);rect) {
+					auto collider = std::make_unique<engine::physics::AABBCollider>(glm::vec2{rect -> w,rect ->h});
+					game_object -> addComponent<component::ColliderComponent>(std::move(collider));
+					auto* cc = game_object -> getComponent<component::ColliderComponent>();
+					cc -> setOffset(glm::vec2{rect -> x,rect -> y});
+
+					//物理组件，默认不受重力影响
+					game_object -> addComponent<engine::component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),false);
+				}
+
+				//获取标签信息
+				auto tag = getTileProperty<std::string>(tile_json,"tag");
+				if (tag) {
+					game_object -> setTag(tag.value());
+				}
+        		//如果是危险瓦片，且没有手动设置标签，则自动设置为“hazard
+        		else if (tile_info.type == component::TileType::HAZARD) {
+					game_object -> setTag("hazard");
+				}
+
+				//获取重力信息并设置
+				auto gravity = getTileProperty<bool>(tile_json,"gravity");
+				if (gravity) {
+					auto pc = game_object -> getComponent<component::PhysicsComponent>();
+					if (pc) {
+						pc -> setUseGravity(gravity.value());
+					}else {
+						spdlog::warn("对象：{}在设置重力信息时没有物理组件，请检查地图设置。",object_name);
+						game_object -> addComponent<component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),gravity.value());
+					}
+				}
+
+        		//获取动画信息并设置
+        		auto anim_string = getTileProperty<std::string>(tile_json,"animation");
+        		if (anim_string) {
+        			//解析string为JSON对象
+        			nlohmann::json anim_json;
+        			try {
+        				anim_json = nlohmann::json::parse(anim_string.value());
+        			}catch (const nlohmann::json::parse_error& e) {
+        				spdlog::error("解析动画JSON字符串失败：{}",e.what());
+        				continue;
+        			}
+        			//添加AnimationComponent
+        			auto* ac = game_object -> addComponent<component::AnimationComponent>(&scene.getContext());
+        			//添加动画到AnimationComponent
+        			addAnimation(anim_json,ac,src_size);
+        		}
+
+        		//获取音效信息并设置
+        		auto sound_string = getTileProperty<std::string>(tile_json,"sound");
+				if (sound_string) {
+					//解析string为json对象
+					nlohmann::json sound_json;
+					try {
+						sound_json = nlohmann::json::parse(sound_string.value());
+					}catch (const nlohmann::json::parse_error& e) {
+						spdlog::error("解析音效json字符串失败",e.what());
+						continue;
+					}
+					//添加AuidoComponent组件
+					auto* audio_component = game_object -> addComponent<engine::component::AudioComponent>(&scene.getContext().getAudioPlayer(),&scene.getContext().getCamera());
+					//添加音效到AudioComponent
+					addSound(sound_json,audio_component);
+				}
+
+        		//获取生命信息并设置
+        		auto health = getTileProperty<int>(tile_json,"health");
+        		if (health) {
+        			game_object -> addComponent<engine::component::HealthComponent>(&scene.getContext(),health.value());
+        		}
+
+	            //添加到场景
+	            scene.addGameObject(std::move(game_object));
         	}
-
-            //添加到场景
-            scene.addGameObject(std::move(game_object));
         }
     }
 }
@@ -515,7 +598,8 @@ engine::component::TileInfo engine::scene::LevelLoader::getTileInByGid(int gid) 
         render::Sprite sprite(texture_id,texture_rect);
         auto tile_type = getTileTypeById(tileset,local_id);
         return {sprite,tile_type};
-    }else { //多图片
+    }
+	else { //多图片
         if (!tileset.contains("tiles")) {
             spdlog::error("tiles文件：{}缺少tiles属性",tileset_it -> first);
             return {};
@@ -586,4 +670,22 @@ std::string engine::scene::LevelLoader::resolvePath(const std::string& relative_
         spdlog::error("解析路径失败：{}",e.what());
         return relative_path;
     }
+}
+
+bool engine::scene::LevelLoader::isAnimationObject(int gid) {
+	if (gid == 0) {
+		return false;
+	}
+
+	//upper_bound（x）查找第一个大于x的的键，返回迭代器
+	auto tileset_it = tileset_data_.upper_bound(gid);
+	if (tileset_it == tileset_data_.begin()) {
+		spdlog::error("gid为：{}的瓦片未找到图块集",gid);
+		return {};
+	}
+	--tileset_it;
+
+	const auto& tileset = tileset_it -> second;
+	if (tileset.contains("class") && tileset["class"].get<std::string>() == "animation") return true;
+	return false;
 }
