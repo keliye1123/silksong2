@@ -14,6 +14,12 @@ void engine::ui::state::UIPressedState::enter() {
 	UIState::enter();
 	owner_ -> setSprite("pressed");
 	owner_ -> playSound("pressed");
+	owner_ -> enterPressed();
+}
+
+void engine::ui::state::UIPressedState::exit() {
+	UIState::exit();
+	owner_ -> exitPressed();
 }
 
 std::unique_ptr<engine::ui::state::UIState> engine::ui::state::UIPressedState::handleInput(
@@ -26,7 +32,7 @@ std::unique_ptr<engine::ui::state::UIState> engine::ui::state::UIPressedState::h
 			return std::make_unique<
 				engine::ui::state::UINormalState>(owner_);
 		} else {
-			owner_->clicked();
+			// owner_->clicked();
 			return std::make_unique<
 				engine::ui::state::UIHoverState>(owner_);
 		}

@@ -245,6 +245,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         		for (const auto& animations : tileset["tiles"]) {
 					//获取当前动画的名字
         			auto anim_name = getTileProperty<std::string>(animations,"animationName");
+					auto isLoop = getTileProperty<bool>(animations,"loop");
 
         			//创建一个Animation对象
         			auto animation = std::make_unique<render::Animation>(anim_name.value());
@@ -266,6 +267,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         				x += 1;
         			}
         			//将 Animation对象添加到 AnimationComponent中
+        			animation->setLoop(isLoop.value());
         			ac -> addAnimation(std::move(animation));
         			y += 1;
         		}

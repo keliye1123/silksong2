@@ -15,7 +15,12 @@ void engine::ui::state::UIHoverState::enter() {
 	UIState::enter();
 
 	owner_ -> setSprite("hover");
-	spdlog::debug("UIHoverState::enter");
+	owner_ -> enterHover();
+}
+
+void engine::ui::state::UIHoverState::exit() {
+	UIState::exit();
+	owner_ -> exitHover();
 }
 
 std::unique_ptr<engine::ui::state::UIState> engine::ui::state::UIHoverState::

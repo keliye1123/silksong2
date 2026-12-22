@@ -22,8 +22,10 @@ namespace engine::ui::state {
 
 		~UIPressedState() override = default;
 
-	private:
+	protected:
 		void enter() override;
+		void exit() override;
+
 
 		std::unique_ptr<UIState> handleInput(
 			engine::core::Context& context

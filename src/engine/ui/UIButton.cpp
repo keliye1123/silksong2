@@ -11,13 +11,24 @@
 engine::ui::UIButton::UIButton(engine::core::Context &context,
                                const glm::vec2 &position,
                                const glm::vec2 &size,
-                               std::function<void()> callback,
 							   const std::optional<std::string>& enter_hover_sound_id,
 							   const std::optional<std::string>& enter_pressed_sound_id,
 							   const std::optional<std::string>& normal_sprite_id,
 							   const std::optional<std::string>& hover_sprite_id,
-							   const std::optional<std::string>& pressed_sprite_id)
-		:UIInteractive(context,position,size),callback_(std::move(callback))
+							   const std::optional<std::string>& pressed_sprite_id,
+							   std::function<void()> enterNormalCallback,
+							   std::function<void()> exitNormalCallback,
+							   std::function<void()> enterHoverCallback,
+							   std::function<void()> exitHoverCallback,
+							   std::function<void()> enterPressedCallback,
+							   std::function<void()> exitPressedCallback)
+:UIInteractive(context,position,size),
+ enterNormalCallback_(std::move(enterNormalCallback)),
+ exitNormalCallback_(std::move(exitNormalCallback)),
+ enterHoverCallback_(std::move(enterHoverCallback)),
+ exitHoverCallback_(std::move(exitHoverCallback)),
+ enterPressedCallback_(std::move(enterPressedCallback)),
+ exitPressedCallback_(std::move(exitPressedCallback))
 {
 	//设置按钮图片
 	if (normal_sprite_id) {
@@ -44,7 +55,35 @@ engine::ui::UIButton::UIButton(engine::core::Context &context,
 
 }
 
-void engine::ui::UIButton::clicked() {
-	UIInteractive::clicked();
-	if (callback_) callback_();
+void engine::ui::UIButton::enterHover() {
+	UIInteractive::enterHover();
+	if (enterHoverCallback_) enterHoverCallback_();
 }
+
+void engine::ui::UIButton::exitHover() {
+	UIInteractive::exitHover();
+	if (exitHoverCallback_) exitHoverCallback_();
+}
+
+void engine::ui::UIButton::enterNormal() {
+	UIInteractive::enterNormal();
+	if (enterNormalCallback_) enterNormalCallback_();
+}
+
+void engine::ui::UIButton::exitNormal() {
+	UIInteractive::exitNormal();
+	if (exitNormalCallback_) exitNormalCallback_();
+}
+
+void engine::ui::UIButton::enterPressed() {
+	UIInteractive::enterPressed();
+	if (enterPressedCallback_) enterPressedCallback_();
+}
+
+void engine::ui::UIButton::exitPressed() {
+	UIInteractive::exitPressed();
+	if (exitPressedCallback_) exitPressedCallback_();
+}
+
+
+

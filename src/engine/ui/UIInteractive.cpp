@@ -52,6 +52,7 @@ void engine::ui::UIInteractive::setState(std::unique_ptr<engine::ui::state::UISt
 		spdlog::warn("尝试设置空的状态");
 		return;
 	}
+	if (state_) state_ -> exit();
 	state_ = std::move(state);
 	state_ -> enter();
 }

@@ -93,7 +93,12 @@ void engine::component::AnimationComponent::update(float time) {
 
 
 	//推进计时器
-	animation_timer += time;
+	if (is_reserve_) {
+		animation_timer -= time;
+	}else {
+		animation_timer += time;
+	}
+
 
 	//根据时间获取当前帧
 	const auto& current_frame = current_animation_ -> getFrame(animation_timer);
@@ -104,8 +109,13 @@ void engine::component::AnimationComponent::update(float time) {
 
 	//检查非循环动画是否结束
 	if (!current_animation_ -> isLoop() && animation_timer >= current_animation_ -> getTotalDuration()) {
-		is_playing_ = false;
 		animation_timer = current_animation_ -> getTotalDuration();
+		if (is_one_shot_removal_) {
+			owner_ -> setNeedRemove(true);
+		}
+	}
+	if (!current_animation_ -> isLoop() && animation_timer <= 0) {
+		animation_timer = 0;
 		if (is_one_shot_removal_) {
 			owner_ -> setNeedRemove(true);
 		}

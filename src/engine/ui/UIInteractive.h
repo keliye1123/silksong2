@@ -46,7 +46,12 @@ namespace engine::ui {
 
 		~UIInteractive() override;
 
-		virtual void clicked() {} ///< @brief 如果有点击事件，则重写该方法
+		virtual void enterHover(){}	  ///< @brief 如果有光标进入事件，则重写该方法
+		virtual void exitHover(){}   ///< @brief 如果有光标离开事件，则重写该方法
+		virtual void enterNormal(){}
+		virtual void exitNormal(){}
+		virtual void enterPressed(){}
+		virtual void exitPressed(){}
 
 		void addSprite(const std::string& name,std::unique_ptr<engine::render::Sprite> sprite); ///< @brief 添加精灵
 

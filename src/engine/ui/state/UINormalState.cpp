@@ -4,6 +4,8 @@
 
 #include "UINormalState.h"
 
+#include <spdlog/spdlog.h>
+
 #include "UIHoverState.h"
 #include "../UIInteractive.h"
 #include "../../core/Context.h"
@@ -12,6 +14,12 @@
 void engine::ui::state::UINormalState::enter() {
 	UIState::enter();
 	owner_ -> setSprite("normal");
+	owner_ -> enterNormal();
+}
+
+void engine::ui::state::UINormalState::exit() {
+	UIState::exit();
+	owner_ -> exitNormal();
 }
 
 std::unique_ptr<engine::ui::state::UIState> engine::ui::state::UINormalState::handleInput(

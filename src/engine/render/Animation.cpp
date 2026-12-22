@@ -28,13 +28,21 @@ const engine::render::AnimationFrame & engine::render::Animation::getFrame(float
 	}
 	float current_time = time;
 
-	if (loop_ && total_duration_ > 0.0f) {
+	if (loop_ && time > total_duration_) {
 		//对循环动画用模运算获取有效时间
 		current_time = glm::mod(time, total_duration_);
-	}else {
+	}
+	else if (loop_ && time < 0) {
+		//对循环动画用模运算获取有效时间
+		current_time = glm::mod(time, total_duration_);
+	}
+	else {
 		//对非循环动画，如果时间超过总时长，则停留在最后一帧
 		if (current_time >= total_duration_) {
 			return frames_.back();
+		}
+		if (current_time < 0) {
+			return frames_.front();
 		}
 	}
 

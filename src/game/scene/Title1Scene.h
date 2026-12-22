@@ -26,10 +26,15 @@ namespace game::scene {
 		void createUI();
 		// 按钮回调函数
 		void onStartGameClick();
+		void offStartGameClick();
 		void onAudioClick();
+		void offAudioClick();
 		void onKeyboardClick();
+		void offKeyboardClick();
 		void onChangeThemeClick();
+		void offChangeThemeClick();
 		void onQuitGameClick();
+		void offQuitGameClick();
 	};
 
 }

@@ -28,6 +28,7 @@ namespace engine::component {
 
 		float animation_timer = 0.0f;	//动画计时器
 		bool is_playing_ = false;
+		bool is_reserve_ = false;
 		bool is_one_shot_removal_ = false;	//是否在动画结束后删除GameObject
 
 	public:
@@ -41,6 +42,7 @@ namespace engine::component {
 
 		void addAnimation(std::unique_ptr<render::Animation>&& animation);
 		void playAnimation(const std::string& name);
+		void setReserveAnimation(bool value){is_reserve_ = value;}
 		void stopAnimation(){is_playing_ = false;}
 		void resumeAnimation(){is_playing_ = true;}
 
@@ -52,7 +54,7 @@ namespace engine::component {
 
 		void init()override;
 
-		private:
+	private:
 		void handleInput() override{}
 		void update(float time) override;
 		void render() override{}
