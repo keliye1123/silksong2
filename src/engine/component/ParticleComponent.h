@@ -12,9 +12,11 @@
 #include "Component.h"
 
 namespace engine::component {
+	class TransfromComponent;
 
 	//粒子变化类型
 	enum class ParticleType {
+		NONE,//无淡入淡出
 		FADE,//淡入淡出（透明度变化）
 		SCALE//缩放类型(大小变化)
 	};
@@ -23,17 +25,30 @@ namespace engine::component {
 	struct Particle {
 		glm::vec2 position = glm::vec2(0.0f);
 		glm::vec2 velocity = glm::vec2(0.0f);
-		float lifeTime = 0.0f;
+		float life_time = 0.0f;
+		float scale = 1.0f;
+		float current_scale = 1.0f;
+		float alpha = 1.0f;
+		float current_alpha = 1.0f;
+
+		Particle(glm::vec2 position,glm::vec2 velocity,float lifeTime,float scale,float alpha)
+		:position(position),
+		velocity(velocity),
+		life_time(lifeTime),
+		scale(scale),
+		alpha(alpha) {
+			current_scale = scale;
+			current_alpha = alpha;
+		}
 	};
 
 	//粒子发射器组件
 	class ParticleComponent final: public Component{
-
+		friend class object::GameObject;
 	private:
-		float start_x_ = 0.0f;
-		float start_y_ = 0.0f;
-		float end_x_ = 0.0f;
-		float end_y_ = 0.0f;
+		TransfromComponent* transform_ = nullptr;	//获取其所属对象的位置组件的引用
+		float angle_ = 0.0f;		//粒子发射器延伸角度
+		float length_ = 0.0f;		//粒子发射器延伸长度
 		float interval_ = 0.0f;	//发射间隔
 		int max_number_of_particles_ = 0;	//最大粒子数量
 		std::vector<Particle> particles_;	//粒子容器
@@ -49,50 +64,43 @@ namespace engine::component {
 		float particle_min_speed_ = 0.0f;
 		float particle_max_rotation_ = 0.0f;
 		float particle_min_rotation_ = 0.0f;
+		float particle_max_scale_ = 0.0f;
+		float particle_min_scale_ = 0.0f;
 		engine::render::Sprite sprite_;
 
 	public:
-		ParticleComponent() {
-			//TODO
-			//判断min和max是否正确
-		}
-		~ParticleComponent();
+		ParticleComponent(core::Context* context,
+						  const std::string& texture_id,
+						  std::optional<SDL_FRect> source_rect_opt = std::nullopt,
+						  float angle = 0.0f,
+						  float length = 0.0f,
+						  float interval = 0.0f,
+						  int max_number_of_particles = 0.0f,
+						  ParticleType particle_enter_type = ParticleType::FADE,
+						  ParticleType particle_exit_type = ParticleType::FADE,
+						  float particle_enter_time = 0.0f,
+						  float particle_exit_time = 0.0f,
+						  float particle_lifetime = 0.0f,
+						  float particle_max_speed = 0.0f,
+						  float particle_min_speed = 0.0f,
+						  float particle_max_rotation = 0.0f,
+						  float particle_min_rotation = 0.0f,
+						  float particle_max_scale = 0.0f,
+						  float particle_min_scale = 0.0f);
+		~ParticleComponent() override;
 
 		ParticleComponent(const ParticleComponent&) = delete;
 		ParticleComponent(ParticleComponent&&) = delete;
 		ParticleComponent& operator=(const ParticleComponent&) = delete;
 		ParticleComponent& operator=(ParticleComponent&&) = delete;
 
+		void init() override;
+
 	private:
-		void update(float delta_time) override {
-			timer += delta_time;
-
-			//创建粒子
-			if (timer >= interval_ && particles_.size() < max_number_of_particles_) {
-				if (start_x_ > end_x_) std::swap(start_x_, end_x_);
-				if (start_y_ > end_y_) std::swap(start_y_, end_y_);
-				float x = glm::linearRand(start_x_, end_x_);
-				float y = glm::linearRand(start_y_, end_y_);
-				glm::vec2 pos = glm::vec2(x,y);
-				float rotation = glm::linearRand(particle_min_rotation_,particle_max_rotation_);
-				float speed = glm::linearRand(particle_min_speed_,particle_max_speed_);
-				glm::vec2 velocity = glm::vec2(glm::cos(rotation) * speed,glm::sin(rotation) * speed);
-
-				Particle particle = {pos,velocity,particle_lifetime_};
-				particles_.push_back(particle);
-				timer = 0.0f;
-			}
-
-			//更新粒子
-			for (const auto& particle : particles_) {
-
-			}
-		}
-
-		void render() override {
-
-		}
-
+		void handleInput() override{}
+		void update(float delta_time) override;
+		void render() override;
+		void clean() override{}
 	};
 
 }

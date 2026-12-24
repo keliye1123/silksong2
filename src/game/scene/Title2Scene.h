@@ -33,8 +33,10 @@ namespace game::scene {
 		void offKeyboardClick();
 		void onChangeThemeClick();
 		void offChangeThemeClick();
+		void ChangeThemeClick();
 		void onQuitGameClick();
 		void offQuitGameClick();
+		void QuitGameClick();
 	};
 
 }
