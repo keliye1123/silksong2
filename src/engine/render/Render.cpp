@@ -41,7 +41,7 @@ namespace engine::render {
         return screen_pos + camera_ -> getPosition();
     }
 
-    void Render::drawSprite(const Sprite &sprite, const glm::vec2 &world_pos, const glm::vec2 &scale, double angle) {
+    void Render::drawSprite(const Sprite &sprite, const glm::vec2 &world_pos, const glm::vec2 &scale, double angle,float alpha) {
         auto texture = resource_manager_->getTexture(sprite.getSourceID());
         if (!texture) {
             spdlog::error("无法获取ID{}的纹理",sprite.getSourceID());
@@ -56,13 +56,14 @@ namespace engine::render {
         float scale_w = src_rect.value().w * scale.x;
         float scale_h = src_rect.value().h * scale.y;
 
-
+    	SDL_SetTextureAlphaModFloat(texture, alpha);
 
         SDL_FRect dest_rect = {pos_screen.x,pos_screen.y,scale_w,scale_h};
         if (!isInScreen(dest_rect)) return;
         if (!SDL_RenderTextureRotated(renderer_,texture,&src_rect.value(),&dest_rect,angle,nullptr,sprite.isFlip() ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE)) {
             spdlog::error("渲染纹理{}失败：{}",sprite.getSourceID(),SDL_GetError());
         }
+    	SDL_SetTextureAlphaModFloat(texture, 1.0f);
     }
 
     void Render::drawParallax(const Sprite &sprite,const glm::vec2 &world_pos,const glm::vec2& scroll_factor, const glm::bvec2 &repeat, const glm::vec2 &scale) {

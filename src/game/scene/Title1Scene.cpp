@@ -6,6 +6,7 @@
 
 #include <spdlog/spdlog.h>
 
+#include "Title2Scene.h"
 #include "../../engine/scene/LevelLoader.h"
 #include "../../engine/ui/UIButton.h"
 #include "../../engine/ui/UILabel.h"
@@ -14,6 +15,9 @@
 #include "../../engine/ui/UIManager.h"
 #include "../../engine/audio/AudioPlayer.h"
 #include "../../engine/object/GameObject.h"
+#include "../../engine/scene/SceneManager.h"
+#include "../../engine/input/InputManager.h"
+
 
 game::scene::Title1Scene::Title1Scene(engine::scene::SceneManager &scene_manager,
                                       engine::core::Context &context)
@@ -112,7 +116,8 @@ void game::scene::Title1Scene::createUI() {
 																		nullptr,
 																		nullptr,
 																		[this](){this -> onChangeThemeClick();},
-																		[this](){this -> offChangeThemeClick();});
+																		[this](){this -> offChangeThemeClick();},
+																		[this](){this -> ChangeThemeClick();});
 	ui_manager_ -> addElement(std::move(change_theme));
 	ui_manager_ -> addElement(std::move(change_theme_button));
 
@@ -129,7 +134,8 @@ void game::scene::Title1Scene::createUI() {
 																	nullptr,
 																	nullptr,
 																	[this](){this -> onQuitGameClick();},
-																	[this](){this -> offQuitGameClick();});
+																	[this](){this -> offQuitGameClick();},
+																	[this](){this -> QuitGameClick();});
 	ui_manager_ -> addElement(std::move(quit_game));
 	ui_manager_ -> addElement(std::move(quit_game_button));
 
@@ -212,6 +218,11 @@ void game::scene::Title1Scene::offChangeThemeClick() {
 	findGameObjectByName("right4")->getComponent<engine::component::AnimationComponent>()->setReserveAnimation(true);
 }
 
+void game::scene::Title1Scene::ChangeThemeClick() {
+	auto next_scene = std::make_unique<Title2Scene>(scene_manager_,context_);
+	scene_manager_.requestReplaceScene(std::move(next_scene));
+}
+
 void game::scene::Title1Scene::onQuitGameClick() {
 	findGameObjectByName("left5")->getComponent<engine::component::AnimationComponent>()->setReserveAnimation(false);
 	findGameObjectByName("right5")->getComponent<engine::component::AnimationComponent>()->setReserveAnimation(false);
@@ -223,5 +234,9 @@ void game::scene::Title1Scene::onQuitGameClick() {
 void game::scene::Title1Scene::offQuitGameClick() {
 	findGameObjectByName("left5")->getComponent<engine::component::AnimationComponent>()->setReserveAnimation(true);
 	findGameObjectByName("right5")->getComponent<engine::component::AnimationComponent>()->setReserveAnimation(true);
+}
+
+void game::scene::Title1Scene::QuitGameClick() {
+	context_.getInputManager().setShouldQuit(true);
 }
 

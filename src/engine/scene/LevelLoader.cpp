@@ -12,6 +12,7 @@
 #include "../component/HealthComponent.h"
 #include "../object/GameObject.h"
 #include "../component/ParallaxComponent.h"
+#include "../component/ParticleComponent.h"
 #include "../component/SpriteComponent.h"
 #include "../core/Context.h"
 #include "../physics/Collider.h"
@@ -161,6 +162,73 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         		continue;	//TODO椭圆对象处理方法
         	}else if (object.value("polygon",false)) {
         		continue;	//TODO多边形对象处理方法
+        	}else if (object.value("type","") == "ParticleEmitter") {//识别到对象为粒子发射器
+        		//创建游戏对象
+        		const std::string& object_name = object.value("name","Unnamed");
+        		auto game_object = std::make_unique<object::GameObject>(object_name);
+
+        		//获取位置信息
+        		auto pos = glm::vec2(object.value("x",0.0f),object.value("y",0.0f));
+
+        		//添加TransformComponent
+        		game_object -> addComponent<engine::component::TransfromComponent>(&scene.getContext(),pos,glm::vec2(1.0f));
+
+        		//获取Particle组件参数信息
+        		auto texture_id = getTileProperty<std::string>(object,"particle_path_").value();
+        		texture_id = getTileProperty<std::string>(object,"particle_path_").value();
+        		auto angle = getTileProperty<float>(object,"angle_").value();
+        		auto length = object.value("width",0.0f);
+        		auto interval = getTileProperty<float>(object,"interval_").value();
+        		auto max_number_of_particles = getTileProperty<float>(object,"max_number_of_particles_").value();
+        		engine::component::ParticleType particle_enter_type;
+        		engine::component::ParticleType particle_exit_type;
+        		if (getTileProperty<std::string>(object,"particle_enter_type_").value() == "FADE") {
+        			particle_enter_type = engine::component::ParticleType::FADE;
+        		}else if (getTileProperty<std::string>(object,"particle_enter_type_").value() == "SCALE") {
+        			particle_enter_type = engine::component::ParticleType::SCALE;
+        		}else {
+        			particle_enter_type = engine::component::ParticleType::NONE;
+        		}
+        		if (getTileProperty<std::string>(object,"particle_exit_type_").value() == "FADE") {
+        			particle_exit_type = engine::component::ParticleType::FADE;
+        		}else if (getTileProperty<std::string>(object,"particle_exit_type_").value() == "SCALE") {
+        			particle_exit_type = engine::component::ParticleType::SCALE;
+        		}else {
+        			particle_exit_type = engine::component::ParticleType::NONE;
+        		}
+        		auto particle_enter_time = getTileProperty<float>(object,"particle_enter_time_").value();
+        		auto particle_exit_time = getTileProperty<float>(object,"particle_exit_time_").value();
+				auto particle_lifetime = getTileProperty<float>(object,"particle_lifetime_").value();
+				auto particle_max_speed = getTileProperty<float>(object,"particle_max_speed_").value();
+				auto particle_min_speed = getTileProperty<float>(object,"particle_min_speed_").value();
+				auto particle_max_rotation = getTileProperty<float>(object,"particle_max_rotation_").value();
+				auto particle_min_rotation = getTileProperty<float>(object,"particle_min_rotation_").value();
+        		auto particle_max_scale = getTileProperty<float>(object,"particle_max_scale_").value();
+        		auto particle_min_scale = getTileProperty<float>(object,"particle_min_scale_").value();
+
+        		game_object -> addComponent<engine::component::ParticleComponent>(
+        			&scene.getContext(),
+        			texture_id,
+        			std::nullopt,
+					angle,
+					length,
+					interval,
+					max_number_of_particles,
+					particle_enter_type,
+					particle_exit_type,
+					particle_enter_time,
+					particle_exit_time,
+					particle_lifetime,
+					particle_max_speed,
+					particle_min_speed,
+					particle_max_rotation,
+					particle_min_rotation,
+					particle_max_scale,
+					particle_min_scale
+        			);
+
+        		//添加到场景
+        		scene.addGameObject(std::move(game_object));
         	}
         	//没有标识默认矩形
         	else {

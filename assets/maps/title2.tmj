@@ -29,32 +29,8 @@
         }, 
         {
          "draworder":"topdown",
-         "id":5,
-         "locked":true,
-         "name":"title",
-         "objects":[
-                {
-                 "gid":2,
-                 "height":259,
-                 "id":1,
-                 "name":"",
-                 "opacity":1,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":481,
-                 "x":409,
-                 "y":287.666666666667
-                }],
-         "opacity":1,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
-         "draworder":"topdown",
          "id":8,
+         "locked":true,
          "name":"effect",
          "objects":[
                 {
@@ -206,29 +182,29 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"emitter_interval_",
+                         "name":"angle_",
                          "type":"float",
-                         "value":1
+                         "value":0
                         }, 
                         {
-                         "name":"end_x_",
+                         "name":"interval_",
                          "type":"float",
-                         "value":1280
+                         "value":0.2
                         }, 
                         {
-                         "name":"end_y_",
-                         "type":"float",
-                         "value":720
+                         "name":"max_number_of_particles_",
+                         "type":"int",
+                         "value":50
                         }, 
                         {
                          "name":"particle_enter_time_",
                          "type":"float",
-                         "value":0.3
+                         "value":0
                         }, 
                         {
                          "name":"particle_enter_type_",
                          "type":"string",
-                         "value":"scale_"
+                         "value":"NONE"
                         }, 
                         {
                          "name":"particle_exit_time_",
@@ -238,17 +214,12 @@
                         {
                          "name":"particle_exit_type_",
                          "type":"string",
-                         "value":"scale_"
+                         "value":"SCALE"
                         }, 
                         {
-                         "name":"particle_lifetime",
+                         "name":"particle_lifetime_",
                          "type":"float",
-                         "value":10
-                        }, 
-                        {
-                         "name":"particle_max_numbers_",
-                         "type":"int",
-                         "value":50
+                         "value":4
                         }, 
                         {
                          "name":"particle_max_rotation_",
@@ -256,9 +227,14 @@
                          "value":-90
                         }, 
                         {
+                         "name":"particle_max_scale_",
+                         "type":"float",
+                         "value":0.07
+                        }, 
+                        {
                          "name":"particle_max_speed_",
                          "type":"int",
-                         "value":100
+                         "value":70
                         }, 
                         {
                          "name":"particle_min_rotation_",
@@ -266,31 +242,402 @@
                          "value":-90
                         }, 
                         {
+                         "name":"particle_min_scale_",
+                         "type":"float",
+                         "value":0.05
+                        }, 
+                        {
                          "name":"particle_min_speed_",
                          "type":"int",
-                         "value":100
+                         "value":50
                         }, 
                         {
                          "name":"particle_path_",
                          "type":"string",
                          "value":"..\/assets\/images\/Particles\/gg_menu_radiant_0000_1.png"
-                        }, 
-                        {
-                         "name":"start_x_",
-                         "type":"float",
-                         "value":0
-                        }, 
-                        {
-                         "name":"start_y_",
-                         "type":"float",
-                         "value":720
                         }],
                  "rotation":0,
                  "type":"ParticleEmitter",
                  "visible":true,
                  "width":1280,
-                 "x":0,
-                 "y":720
+                 "x":-2,
+                 "y":719
+                }, 
+                {
+                 "height":36,
+                 "id":93,
+                 "name":"title1_particleEmitter2",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"angle_",
+                         "type":"float",
+                         "value":0
+                        }, 
+                        {
+                         "name":"interval_",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"max_number_of_particles_",
+                         "type":"int",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_enter_time_",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_enter_type_",
+                         "type":"string",
+                         "value":"FADE"
+                        }, 
+                        {
+                         "name":"particle_exit_time_",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_exit_type_",
+                         "type":"string",
+                         "value":"FADE"
+                        }, 
+                        {
+                         "name":"particle_lifetime_",
+                         "type":"float",
+                         "value":3
+                        }, 
+                        {
+                         "name":"particle_max_rotation_",
+                         "type":"int",
+                         "value":-90
+                        }, 
+                        {
+                         "name":"particle_max_scale_",
+                         "type":"float",
+                         "value":2
+                        }, 
+                        {
+                         "name":"particle_max_speed_",
+                         "type":"int",
+                         "value":70
+                        }, 
+                        {
+                         "name":"particle_min_rotation_",
+                         "type":"float",
+                         "value":-90
+                        }, 
+                        {
+                         "name":"particle_min_scale_",
+                         "type":"float",
+                         "value":2
+                        }, 
+                        {
+                         "name":"particle_min_speed_",
+                         "type":"int",
+                         "value":50
+                        }, 
+                        {
+                         "name":"particle_path_",
+                         "type":"string",
+                         "value":"..\/assets\/images\/Particles\/black_smoke1.png"
+                        }],
+                 "rotation":0,
+                 "type":"ParticleEmitter",
+                 "visible":true,
+                 "width":1280,
+                 "x":5,
+                 "y":619
+                }, 
+                {
+                 "height":36,
+                 "id":98,
+                 "name":"title1_particleEmitter3",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"angle_",
+                         "type":"float",
+                         "value":0
+                        }, 
+                        {
+                         "name":"interval_",
+                         "type":"float",
+                         "value":2
+                        }, 
+                        {
+                         "name":"max_number_of_particles_",
+                         "type":"int",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_enter_time_",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_enter_type_",
+                         "type":"string",
+                         "value":"FADE"
+                        }, 
+                        {
+                         "name":"particle_exit_time_",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_exit_type_",
+                         "type":"string",
+                         "value":"FADE"
+                        }, 
+                        {
+                         "name":"particle_lifetime_",
+                         "type":"float",
+                         "value":3
+                        }, 
+                        {
+                         "name":"particle_max_rotation_",
+                         "type":"int",
+                         "value":-90
+                        }, 
+                        {
+                         "name":"particle_max_scale_",
+                         "type":"float",
+                         "value":2
+                        }, 
+                        {
+                         "name":"particle_max_speed_",
+                         "type":"int",
+                         "value":70
+                        }, 
+                        {
+                         "name":"particle_min_rotation_",
+                         "type":"float",
+                         "value":-90
+                        }, 
+                        {
+                         "name":"particle_min_scale_",
+                         "type":"float",
+                         "value":2
+                        }, 
+                        {
+                         "name":"particle_min_speed_",
+                         "type":"int",
+                         "value":50
+                        }, 
+                        {
+                         "name":"particle_path_",
+                         "type":"string",
+                         "value":"..\/assets\/images\/Particles\/black_smoke2.png"
+                        }],
+                 "rotation":0,
+                 "type":"ParticleEmitter",
+                 "visible":true,
+                 "width":1280,
+                 "x":-5,
+                 "y":619
+                }, 
+                {
+                 "height":36,
+                 "id":99,
+                 "name":"title1_particleEmitter4",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"angle_",
+                         "type":"float",
+                         "value":0
+                        }, 
+                        {
+                         "name":"interval_",
+                         "type":"float",
+                         "value":3
+                        }, 
+                        {
+                         "name":"max_number_of_particles_",
+                         "type":"int",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_enter_time_",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_enter_type_",
+                         "type":"string",
+                         "value":"FADE"
+                        }, 
+                        {
+                         "name":"particle_exit_time_",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_exit_type_",
+                         "type":"string",
+                         "value":"FADE"
+                        }, 
+                        {
+                         "name":"particle_lifetime_",
+                         "type":"float",
+                         "value":3
+                        }, 
+                        {
+                         "name":"particle_max_rotation_",
+                         "type":"int",
+                         "value":-90
+                        }, 
+                        {
+                         "name":"particle_max_scale_",
+                         "type":"float",
+                         "value":2
+                        }, 
+                        {
+                         "name":"particle_max_speed_",
+                         "type":"int",
+                         "value":70
+                        }, 
+                        {
+                         "name":"particle_min_rotation_",
+                         "type":"float",
+                         "value":-90
+                        }, 
+                        {
+                         "name":"particle_min_scale_",
+                         "type":"float",
+                         "value":2
+                        }, 
+                        {
+                         "name":"particle_min_speed_",
+                         "type":"int",
+                         "value":50
+                        }, 
+                        {
+                         "name":"particle_path_",
+                         "type":"string",
+                         "value":"..\/assets\/images\/Particles\/black_smoke3.png"
+                        }],
+                 "rotation":0,
+                 "type":"ParticleEmitter",
+                 "visible":true,
+                 "width":1280,
+                 "x":-32,
+                 "y":615
+                }, 
+                {
+                 "height":36,
+                 "id":100,
+                 "name":"title1_particleEmitter5",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"angle_",
+                         "type":"float",
+                         "value":0
+                        }, 
+                        {
+                         "name":"interval_",
+                         "type":"float",
+                         "value":4
+                        }, 
+                        {
+                         "name":"max_number_of_particles_",
+                         "type":"int",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_enter_time_",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_enter_type_",
+                         "type":"string",
+                         "value":"FADE"
+                        }, 
+                        {
+                         "name":"particle_exit_time_",
+                         "type":"float",
+                         "value":1
+                        }, 
+                        {
+                         "name":"particle_exit_type_",
+                         "type":"string",
+                         "value":"FADE"
+                        }, 
+                        {
+                         "name":"particle_lifetime_",
+                         "type":"float",
+                         "value":3
+                        }, 
+                        {
+                         "name":"particle_max_rotation_",
+                         "type":"int",
+                         "value":-90
+                        }, 
+                        {
+                         "name":"particle_max_scale_",
+                         "type":"float",
+                         "value":2
+                        }, 
+                        {
+                         "name":"particle_max_speed_",
+                         "type":"int",
+                         "value":70
+                        }, 
+                        {
+                         "name":"particle_min_rotation_",
+                         "type":"float",
+                         "value":-90
+                        }, 
+                        {
+                         "name":"particle_min_scale_",
+                         "type":"float",
+                         "value":2
+                        }, 
+                        {
+                         "name":"particle_min_speed_",
+                         "type":"int",
+                         "value":50
+                        }, 
+                        {
+                         "name":"particle_path_",
+                         "type":"string",
+                         "value":"..\/assets\/images\/Particles\/black_smoke4.png"
+                        }],
+                 "rotation":0,
+                 "type":"ParticleEmitter",
+                 "visible":true,
+                 "width":1280,
+                 "x":1,
+                 "y":636
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":5,
+         "name":"title",
+         "objects":[
+                {
+                 "gid":2,
+                 "height":285,
+                 "id":1,
+                 "name":"",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":549,
+                 "x":357,
+                 "y":313
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -312,7 +659,7 @@
          "y":0
         }],
  "nextlayerid":9,
- "nextobjectid":93,
+ "nextobjectid":105,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
