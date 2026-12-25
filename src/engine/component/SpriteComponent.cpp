@@ -34,6 +34,13 @@ namespace engine::component {
         context_ = context;
     }
 
+    SpriteComponent::SpriteComponent(core::Context *context, glm::vec2 dst_size, utils::Alignment alignment)
+	    :alignment_(alignment)
+	{
+    	dst_size_ = dst_size;
+    	context_ = context;
+    }
+
     void SpriteComponent::updateOffset() {
         switch (alignment_) {
             case utils::Alignment::CENTER:
@@ -76,6 +83,7 @@ namespace engine::component {
     }
 
     void SpriteComponent::setSpriteById(const std::string& texture_id, const std::optional<SDL_FRect>& source_rect_opt) {
+    	transform_->setScale(dst_size_ / glm::vec2(source_rect_opt.value().w, source_rect_opt.value().h));
         sprite_.setSourceID(texture_id);
         sprite_.setSrcRect(source_rect_opt);
         updateSpriteSize();

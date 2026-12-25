@@ -340,6 +340,7 @@
         {
          "draworder":"topdown",
          "id":4,
+         "locked":true,
          "name":"back",
          "objects":[
                 {
@@ -455,7 +456,6 @@
         {
          "draworder":"topdown",
          "id":7,
-         "locked":true,
          "name":"land",
          "objects":[
                 {
@@ -678,6 +678,19 @@
                  "width":61,
                  "x":170,
                  "y":598
+                }, 
+                {
+                 "gid":191,
+                 "height":162,
+                 "id":132,
+                 "name":"player2",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":122,
+                 "x":720,
+                 "y":271
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1443,7 +1456,7 @@
          "y":0
         }],
  "nextlayerid":12,
- "nextobjectid":131,
+ "nextobjectid":133,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",
@@ -1480,6 +1493,10 @@
         {
          "firstgid":176,
          "source":"Animations\/stream.tsj"
+        }, 
+        {
+         "firstgid":182,
+         "source":"..\/Player\/Animations\/action.tsj"
         }],
  "tilewidth":32,
  "type":"map",

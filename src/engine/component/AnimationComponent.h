@@ -46,10 +46,10 @@ namespace engine::component {
 		void stopAnimation(){is_playing_ = false;}
 		void resumeAnimation(){is_playing_ = true;}
 
-		std::string getCurrentAnimationName() const;
-		bool isPlaying() const{return is_playing_;}
-		bool isAnimationFinished() const;
-		bool isOneShotRemoval() const{return is_one_shot_removal_;}
+		[[nodiscard]] std::string getCurrentAnimationName() const;
+		[[nodiscard]] bool isPlaying() const{return is_playing_;}
+		[[nodiscard]] bool isAnimationFinished() const;
+		[[nodiscard]] bool isOneShotRemoval() const{return is_one_shot_removal_;}
 		void setOneShotRemoval(bool value){is_one_shot_removal_ = value;}
 
 		void init()override;

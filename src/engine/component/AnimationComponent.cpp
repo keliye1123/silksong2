@@ -41,7 +41,11 @@ void engine::component::AnimationComponent::playAnimation(const std::string &nam
 	//立即将精灵更新到第一帧
 	if (sprite_component_ && !current_animation_ -> isEmpty()) {
 		const auto& first_frame = current_animation_ -> getFrame(0.0f);
-		sprite_component_ -> setSourceRect(first_frame.rect);
+		if (current_animation_ -> isMultiplSprite()) {//如果是多图片图块集，修改图片
+			sprite_component_ -> setSpriteById(first_frame.texture_id,first_frame.rect);
+		}else {//如果是单图片图块集，修改源矩形区域
+			sprite_component_ -> setSourceRect(first_frame.rect);
+		}
 		spdlog::debug("GameObject:{}播放动画：{}",owner_ ? owner_ -> getName() : "未知",name);
 	}
 }
@@ -105,7 +109,11 @@ void engine::component::AnimationComponent::update(float time) {
 
 
 	//更新精灵组件的源矩形
-	sprite_component_ -> setSourceRect(current_frame.rect);
+	if (current_animation_ -> isMultiplSprite()) {//如果是多图片图块集，修改图片
+		sprite_component_ -> setSpriteById(current_frame.texture_id,current_frame.rect);
+	}else {//如果是单图片图块集，修改源矩形区域
+		sprite_component_ -> setSourceRect(current_frame.rect);
+	}
 
 	//检查非循环动画是否结束
 	if (!current_animation_ -> isLoop() && animation_timer >= current_animation_ -> getTotalDuration()) {

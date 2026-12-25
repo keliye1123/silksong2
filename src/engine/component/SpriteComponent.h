@@ -36,6 +36,7 @@ namespace engine::component {
         utils::Alignment alignment_ = utils::Alignment::NONE;
         glm::vec2 sprite_size_ = {0.0f, 0.0f};
         glm::vec2 offset_ = {0.0f, 0.0f};
+    	glm::vec2 dst_size_ = {0.0f, 0.0f};	//绘制区域的大小，在使用多图片动画时有用
         bool is_hidden_ = false;
 
     public:
@@ -52,6 +53,12 @@ namespace engine::component {
            render::Sprite&& sprite,
            utils::Alignment alignment = utils::Alignment::NONE
            );
+
+    	SpriteComponent(
+		   core::Context* context,
+		   glm::vec2 dst_size,
+		   utils::Alignment alignment = utils::Alignment::NONE
+		   );
 
         ~SpriteComponent() override = default;
 
@@ -70,6 +77,7 @@ namespace engine::component {
         [[nodiscard]] const glm::vec2& getSpriteSize() const { return sprite_size_; }
         [[nodiscard]] const glm::vec2& getOffset() const { return offset_; }
         [[nodiscard]] utils::Alignment getAlignment() const { return alignment_; }
+    	[[nodiscard]] glm::vec2 getDestSize() const { return dst_size_; }
 
         //set
     	void setFlipped(bool flipped){sprite_.setFlip(flipped);}

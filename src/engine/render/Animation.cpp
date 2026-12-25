@@ -8,8 +8,8 @@
 #include <utility>
 #include <spdlog/spdlog.h>
 
-engine::render::Animation::Animation(std::string name, bool loop)
-	:name_(std::move(name)),loop_(loop)
+engine::render::Animation::Animation(std::string name, bool loop,bool is_multipl_sprite)
+	:name_(std::move(name)),loop_(loop),is_multipl_sprite_(is_multipl_sprite)
 {
 }
 
@@ -18,6 +18,14 @@ void engine::render::Animation::addFrame(const SDL_FRect &rect, float duration) 
 		spdlog::warn("c尝试向动画：{}添加无效持续时间的动画帧",name_);
 	}
 	frames_.emplace_back(rect, duration);
+	total_duration_ += duration;
+}
+
+void engine::render::Animation::addFrame(const SDL_FRect &rect, float duration,const std::string &texture_id) {
+	if (duration <= 0.0f) {
+		spdlog::warn("c尝试向动画：{}添加无效持续时间的动画帧",name_);
+	}
+	frames_.emplace_back(rect, duration,texture_id);
 	total_duration_ += duration;
 }
 

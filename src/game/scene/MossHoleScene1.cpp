@@ -19,10 +19,10 @@ void game::scene::MossHoleScene1::init() {
 		spdlog::error("加载MossHoleScene1失败");
 		return;
 	}
-
+	findGameObjectByName("player2")->getComponent<engine::component::AnimationComponent>()->playAnimation("Attack_0");
 	findGameObjectByName("plant1")->getComponent<engine::component::AnimationComponent>()->playAnimation("grass_0");
 	findGameObjectByName("plant2")->getComponent<engine::component::AnimationComponent>()->playAnimation("grass_3");
-	findGameObjectByName("player")->getComponent<engine::component::AnimationComponent>()->playAnimation("AirDash");
+
 	Scene::init();
 	spdlog::trace("MossHoleScene1初始化完成");
 }

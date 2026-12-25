@@ -258,7 +258,6 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         		scene.addGameObject(std::move(game_object));
         	}
         }else {
-
         	//判断该对象所处的图块集是否为动画类
         	if (isAnimationObject(gid)) {
         		//获取图块集对象
@@ -267,80 +266,136 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         		const auto& tileset = tileset_it -> second;
         		auto local_id = gid - tileset_it->first;        //获取瓦片在图块集中的局部ID
 
-        		const std::string file_path = tileset.value("file_path","");
-        		if (file_path.empty()) {
-        			spdlog::error("fileset文件：{}缺少file_path属性",tileset_it -> first);
-        			return;
-        		}
-
-        		//获取图片路径
-        		auto texture_id = resolvePath(tileset["image"].get<std::string>(),file_path);
-
-        		//根据坐标确定源矩形(动画的初始位置一定为（0,0）)
-        		SDL_FRect texture_rect = {
-        			0.0f,
-					0.0f,
-					tileset.value("tilewidth",0.0f),
-					tileset.value("tileheight",0.0f)
-				};
-        		render::Sprite sprite(texture_id,texture_rect);
-        		auto tile_type = getTileTypeById(tileset,local_id);
-
-        		auto pos = glm::vec2(object.value("x",0.0f),object.value("y",0.0f));
-        		auto dst_size = glm::vec2(object.value("width",0.0f),object.value("height",0.0f));
-        		pos = glm::vec2(pos.x, pos.y - dst_size.y);
-        		auto rotation = object.value("rotation",0.0f);
-
-        		auto src_size_opt = sprite.getSrcRect();
-        		if (!src_size_opt) {
-        			spdlog::error("gid为：{}没有源矩形",gid);
-        			continue;
-        		}
-        		auto src_size = glm::vec2(src_size_opt -> w,src_size_opt -> h);
-        		auto scale = dst_size / src_size;
-
-        		const std::string& object_name = object.value("name","");
-
-        		auto game_object = std::make_unique<object::GameObject>(object_name);
-        		game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
-        		game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(sprite));
-
-        		//添加AnimationComponent
-        		auto* ac = game_object -> addComponent<component::AnimationComponent>(&scene.getContext());
-        		//遍历当前图块集中的tiles对象,每个对象作为一个Animation
-        		//一个对象占一行
-        		float y = 0;	//列坐标
-        		for (const auto& animations : tileset["tiles"]) {
-					//获取当前动画的名字
-        			auto anim_name = getTileProperty<std::string>(animations,"animationName");
-					auto isLoop = getTileProperty<bool>(animations,"loop");
-
-        			//创建一个Animation对象
-        			auto animation = std::make_unique<render::Animation>(anim_name.value());
-        			//遍历数组并添加帧信息到animation对象
-        			float x = 0;	//行坐标
-        			for (const auto& frame : animations["animation"]) {
-        				//计算源矩形
-        				SDL_FRect src_rect = {
-        					x*src_size.x,
-							y*src_size.y,
-							src_size.x,
-							src_size.y
-						};
-        				//获取duration
-        				auto duration_ms = frame.value("duration",0.0f);
-        				auto duration = duration_ms / 1000.0f;
-        				//添加动画帧到 Animation
-        				animation -> addFrame(src_rect,duration);
-        				x += 1;
+        		//判断是多图片动画集还是单图片动画集
+        		if (tileset.contains("image")) {//单图片动画集合
+        			const std::string file_path = tileset.value("file_path","");
+        			if (file_path.empty()) {
+        				spdlog::error("fileset文件：{}缺少file_path属性",tileset_it -> first);
+        				return;
         			}
-        			//将 Animation对象添加到 AnimationComponent中
-        			animation->setLoop(isLoop.value());
-        			ac -> addAnimation(std::move(animation));
-        			y += 1;
+
+        			//获取图片路径
+        			auto texture_id = resolvePath(tileset["image"].get<std::string>(),file_path);
+
+        			//根据坐标确定源矩形(动画的初始位置一定为（0,0）)
+        			SDL_FRect texture_rect = {
+        				0.0f,
+						0.0f,
+						tileset.value("tilewidth",0.0f),
+						tileset.value("tileheight",0.0f)
+					};
+        			render::Sprite sprite(texture_id,texture_rect);
+        			auto tile_type = getTileTypeById(tileset,local_id);
+
+        			auto pos = glm::vec2(object.value("x",0.0f),object.value("y",0.0f));
+        			auto dst_size = glm::vec2(object.value("width",0.0f),object.value("height",0.0f));
+        			pos = glm::vec2(pos.x, pos.y - dst_size.y);
+        			auto rotation = object.value("rotation",0.0f);
+
+        			auto src_size_opt = sprite.getSrcRect();
+        			if (!src_size_opt) {
+        				spdlog::error("gid为：{}没有源矩形",gid);
+        				continue;
+        			}
+        			auto src_size = glm::vec2(src_size_opt -> w,src_size_opt -> h);
+        			auto scale = dst_size / src_size;
+
+        			const std::string& object_name = object.value("name","");
+
+        			auto game_object = std::make_unique<object::GameObject>(object_name);
+        			game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
+        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(sprite));
+
+        			//添加AnimationComponent
+        			auto* ac = game_object -> addComponent<component::AnimationComponent>(&scene.getContext());
+        			//遍历当前图块集中的tiles对象,每个对象作为一个Animation
+        			//一个对象占一行
+        			float y = 0;	//列坐标
+        			for (const auto& animations : tileset["tiles"]) {
+						//获取当前动画的名字
+        				auto anim_name = getTileProperty<std::string>(animations,"animationName");
+						auto isLoop = getTileProperty<bool>(animations,"loop");
+
+        				//创建一个Animation对象
+        				auto animation = std::make_unique<render::Animation>(anim_name.value(),isLoop.value());
+        				//遍历数组并添加帧信息到animation对象
+        				float x = 0;	//行坐标
+        				for (const auto& frame : animations["animation"]) {
+        					//计算源矩形
+        					SDL_FRect src_rect = {
+        						x*src_size.x,
+								y*src_size.y,
+								src_size.x,
+								src_size.y
+							};
+        					//获取duration
+        					auto duration_ms = frame.value("duration",0.0f);
+        					auto duration = duration_ms / 1000.0f;
+        					//添加动画帧到 Animation
+        					animation -> addFrame(src_rect,duration);
+        					x += 1;
+        				}
+        				//将 Animation对象添加到 AnimationComponent中
+        				ac -> addAnimation(std::move(animation));
+        				y += 1;
+        			}
+        			//添加到场景
+        			scene.addGameObject(std::move(game_object));
+        		}else {//多图片动画集
+        			const std::string file_path = tileset.value("file_path","");
+        			if (file_path.empty()) {
+        				spdlog::error("fileset文件：{}缺少file_path属性",tileset_it -> first);
+        				return;
+        			}
+
+        			auto pos = glm::vec2(object.value("x",0.0f),object.value("y",0.0f));
+        			auto dst_size = glm::vec2(object.value("width",0.0f),object.value("height",0.0f));
+        			pos = glm::vec2(pos.x, pos.y - dst_size.y);
+        			auto rotation = object.value("rotation",0.0f);
+
+        			const std::string& object_name = object.value("name","");
+
+        			auto game_object = std::make_unique<object::GameObject>(object_name);
+        			game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,glm::vec2(1.0f),rotation);
+        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),dst_size);
+
+        			//添加AnimationComponent
+        			auto* ac = game_object -> addComponent<component::AnimationComponent>(&scene.getContext());
+        			for (const auto& tile : tileset["tiles"]) {//按顺序遍历每一张图片
+        				//如果图片含有animation对象，说明其为动画开头，创建动画，遍历animation获得动画的图片id和持续时间和当前动画的名字和是否循环
+        				if (tile.contains("animation")) {
+        					//获取当前动画的名字
+        					auto anim_name = getTileProperty<std::string>(tile,"animationName");
+        					auto isLoop = getTileProperty<bool>(tile,"loop");
+        					//创建一个多图片的Animation对象
+        					auto animation = std::make_unique<render::Animation>(anim_name.value(),isLoop.value(),true);
+
+        					for (const auto& frame : tile["animation"]) {//获取每一帧的id和持续时间
+        						//获取duration
+        						auto duration_ms = frame.value("duration",0.0f);
+        						auto duration = duration_ms / 1000.0f;
+
+        						//获取图片id
+        						auto id = frame.value("tileid",0);
+        						//再遍历tiles，找到对应id的图片路径和图片尺寸，找到后载入Animation对象
+        						for (const auto& tile2 : tileset["tiles"]) {
+        							if (tile2["id"] == id) {
+        								auto w = tile2.value("imagewidth",0.0f);
+        								auto h = tile2.value("imageheight",0.0f);
+        								auto texture_id = resolvePath(tile2["image"].get<std::string>(),file_path);
+        								animation->addFrame({0,0,w,h},duration,texture_id);
+        								break;
+        							}
+        						}
+        					}
+        					//将 Animation对象添加到 AnimationComponent中
+        					ac -> addAnimation(std::move(animation));
+        				}
+        			}
+        			//添加到场景
+        			scene.addGameObject(std::move(game_object));
         		}
-        		//添加到场景
-        		scene.addGameObject(std::move(game_object));
+
         	}
         	//图块集不属于动画类
         	else{

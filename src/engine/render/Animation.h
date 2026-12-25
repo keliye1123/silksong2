@@ -13,6 +13,7 @@ namespace engine::render {
 	struct AnimationFrame {
 		SDL_FRect rect;
 		float duration;
+		std::string texture_id;		//多图片图块集使用
 	};
 
 	class Animation {
@@ -22,9 +23,10 @@ namespace engine::render {
 		std::vector<AnimationFrame> frames_;
 		float total_duration_ = 0;
 		bool loop_ = true;
+		bool is_multipl_sprite_ = false;	//是否是多图片图块集
 
 	public:
-		Animation(std::string  name = "default",bool loop = true);
+		Animation(std::string  name = "default",bool loop = true,bool is_multipl_sprite = false);
 		~Animation() = default;
 
 		Animation(const Animation&) = delete;
@@ -34,6 +36,8 @@ namespace engine::render {
 
 		void addFrame(const SDL_FRect& rect,float duration);
 
+		void addFrame(const SDL_FRect& rect,float duration,const std::string& texture_id);
+
 		[[nodiscard]] const AnimationFrame& getFrame(float time) const;
 
 		[[nodiscard]] const std::string& getName() const{return name_;}
@@ -42,6 +46,7 @@ namespace engine::render {
 		[[nodiscard]] float getTotalDuration() const{return total_duration_;}
 		[[nodiscard]] bool isLoop() const{return loop_;}
 		[[nodiscard]] bool isEmpty() const{return frames_.empty();}
+		bool isMultiplSprite() const{return is_multipl_sprite_;}
 
 		void setName(const std::string& name){name_ = name;}
 		void setLoop(bool loop){loop_ = loop;}
