@@ -1,0 +1,158 @@
+{
+    "activeFile": "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj",
+    "expandedProjectPaths": [
+    ],
+    "file.lastUsedOpenFilter": "全部文件 (*)",
+    "fileStates": {
+        "Animations/grass2.tsj": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Animations/grass3.tsj": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Animations/grass_0.tsj": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1.5
+        },
+        "Animations/grass_1.tsj": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Animations/stream.tsj": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "BackGround.tsj": {
+            "dynamicWrapping": true,
+            "scaleInDock": 0.33,
+            "scaleInEditor": 0.33
+        },
+        "D:/my_space/game/SunnyLand/assets/maps/actor.tsj": {
+            "scaleInDock": 1
+        },
+        "D:/my_space/game/SunnyLand/assets/maps/level1.tmj": {
+            "scale": 0.42410714285714285,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 2219.9578947368427,
+                "y": 246.4000000000001
+            }
+        },
+        "D:/my_space/game/SunnyLand/assets/maps/prop.tsj": {
+            "dynamicWrapping": true,
+            "scaleInDock": 1
+        },
+        "D:/my_space/game/SunnyLand/assets/maps/tileset.tsj": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj": {
+            "dynamicWrapping": true,
+            "scaleInDock": 1,
+            "scaleInEditor": 1.5
+        },
+        "D:/my_space/game/hk_game2/assets/maps/effect.tsj": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "D:/my_space/game/hk_game2/assets/maps/hit_effect.tsj": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1
+        },
+        "D:/my_space/game/hk_game2/assets/maps/scene1.tmx": {
+            "scale": 1,
+            "selectedLayer": -1,
+            "viewCenter": {
+                "x": 634,
+                "y": 339.5
+            }
+        },
+        "D:/my_space/game/hk_game2/assets/maps/tile1.tsj": {
+            "dynamicWrapping": true,
+            "scaleInDock": 0.25
+        },
+        "D:/my_space/game/hk_game2/assets/maps/title1.tmj": {
+            "scale": 0.7753055555555556,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 608.7922324531546,
+                "y": 275.3753000609079
+            }
+        },
+        "Environment.tsj": {
+            "dynamicWrapping": true,
+            "scaleInDock": 0.125,
+            "scaleInEditor": 0.125
+        },
+        "PlatForm.tsj": {
+            "dynamicWrapping": true,
+            "scaleInDock": 0.5,
+            "scaleInEditor": 0.75
+        },
+        "action1.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "scene1.tmj": {
+            "expandedObjectLayers": [
+                2,
+                4,
+                6
+            ],
+            "scale": 1,
+            "selectedLayer": 4,
+            "viewCenter": {
+                "x": 453.5,
+                "y": 467.5
+            }
+        }
+    },
+    "last.imagePath": "D:/my_space/game/hk_game2/assets/images/Player/Animations/PlayerAction/Attack_1",
+    "map.lastUsedFormat": "json",
+    "map.tileHeight": 36,
+    "map.width": 40,
+    "openFiles": [
+        "scene1.tmj",
+        "PlatForm.tsj",
+        "Environment.tsj",
+        "BackGround.tsj",
+        "Animations/grass_0.tsj",
+        "Animations/grass_1.tsj",
+        "Animations/grass2.tsj",
+        "Animations/grass3.tsj",
+        "Animations/stream.tsj",
+        "D:/my_space/game/hk_game2/assets/maps/effect.tsj",
+        "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj"
+    ],
+    "project": "scene1.tiled-project",
+    "property.type": "bool",
+    "recentFiles": [
+        "action1.tsj",
+        "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj",
+        "scene1.tmj",
+        "PlatForm.tsj",
+        "Environment.tsj",
+        "BackGround.tsj",
+        "Animations/grass_0.tsj",
+        "Animations/grass_1.tsj",
+        "Animations/grass2.tsj",
+        "Animations/grass3.tsj",
+        "Animations/stream.tsj",
+        "D:/my_space/game/hk_game2/assets/maps/effect.tsj"
+    ],
+    "tileset.lastUsedFormat": "json",
+    "tileset.tileSize": {
+        "height": 32,
+        "width": 13
+    },
+    "tileset.type": 1
+}
