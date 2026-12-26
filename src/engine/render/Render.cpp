@@ -153,6 +153,23 @@ namespace engine::render {
     	setDrawColor(0, 0, 0, 1.0f);
     }
 
+    void Render::drawColliderRect(const engine::utils::Rect &rect, const engine::utils::FColor &color) {
+    	setDrawColorFloat(color.r,color.g,color.b,color.a);
+    	glm::vec2 pos_screen = worldToScreen(rect.position);
+    	SDL_FRect sdl_rect = {
+    		pos_screen.x,
+			pos_screen.y,
+			rect.size.x,
+			rect.size.y
+		};
+
+    	if (!SDL_RenderRect(renderer_, &sdl_rect)) {
+    		spdlog::error("绘制空心矩形失败: {}", SDL_GetError());
+    	}
+
+    	setDrawColor(0, 0, 0, 1.0f);
+    }
+
     void Render::present() {
         SDL_RenderPresent(renderer_);
     }

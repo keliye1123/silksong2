@@ -9,6 +9,11 @@
 #include "../render/Render.h"
 #include "TransfromComponent.h"
 #include <spdlog/spdlog.h>
+#include "../utils/math.h"
+
+#ifdef DEBUG_MODE
+#include "ColliderComponent.h"
+#endif
 
 namespace engine::component {
     SpriteComponent::SpriteComponent(core::Context *context, const std::string &texture_id,
@@ -134,6 +139,17 @@ namespace engine::component {
 
         // 执行绘制
         context_ -> getRender().drawSprite( sprite_, pos, scale, rotation_degrees);
+
+		#ifdef DEBUG_MODE
+    	//绘制碰撞盒空心矩形
+    	auto* cc = owner_ -> getComponent<engine::component::ColliderComponent>();
+    	if (!cc) return;
+    	auto aabb = cc -> getWorldAABB();
+    	engine::utils::Rect rect = {{aabb.x, aabb.y}, {aabb.w, aabb.h}};
+    	context_ -> getRender().drawColliderRect(rect,{1,1,1,1});
+		#endif
+
+
     }
 }
 

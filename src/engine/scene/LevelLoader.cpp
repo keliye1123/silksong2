@@ -307,10 +307,25 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(sprite));
 
         			//添加ColliderComponent
-        			//TODO
+        			//单图片动画以绘制区域作为碰撞盒
+        			auto collider = std::make_unique<engine::physics::AABBCollider>(glm::vec2{dst_size.x,dst_size.y});
+        			game_object -> addComponent<component::ColliderComponent>(std::move(collider));
+        			auto* cc = game_object -> getComponent<component::ColliderComponent>();
+        			cc -> setOffset(glm::vec2{0,0});
 
         			//添加PhysicsComponent，默认不受重力影响
         			game_object -> addComponent<component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),false);
+
+        			//获取重力信息并设置
+        			if (auto gravity = getTileProperty<bool>(object,"gravity");gravity) {
+        				auto pc = game_object -> getComponent<component::PhysicsComponent>();
+        				if (pc) {
+        					pc -> setUseGravity(gravity.value());
+        				}else {
+        					spdlog::warn("对象：{}在设置重力信息时没有物理组件，请检查地图设置。",object_name);
+        					game_object -> addComponent<component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),gravity.value());
+        				}
+        			}
 
         			//添加AnimationComponent
         			auto* ac = game_object -> addComponent<component::AnimationComponent>(&scene.getContext());
@@ -366,10 +381,25 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),dst_size);
 
         			//添加ColliderComponent
-        			//TODO
+        			//初始偏移量为0，碰撞矩形区域默认为绘制区域，后续动画更新后更改
+        			auto collider = std::make_unique<engine::physics::AABBCollider>(glm::vec2{dst_size.x,dst_size.y});
+        			game_object -> addComponent<component::ColliderComponent>(std::move(collider));
+        			auto* cc = game_object -> getComponent<component::ColliderComponent>();
+        			cc -> setOffset(glm::vec2{0,0});
 
         			//添加PhysicsComponent，默认不受重力影响
         			game_object -> addComponent<component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),false);
+
+        			//获取重力信息并设置
+        			if (auto gravity = getTileProperty<bool>(object,"gravity");gravity) {
+        				auto pc = game_object -> getComponent<component::PhysicsComponent>();
+        				if (pc) {
+        					pc -> setUseGravity(gravity.value());
+        				}else {
+        					spdlog::warn("对象：{}在设置重力信息时没有物理组件，请检查地图设置。",object_name);
+        					game_object -> addComponent<component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),gravity.value());
+        				}
+        			}
 
         			//添加AnimationComponent
         			auto* ac = game_object -> addComponent<component::AnimationComponent>(&scene.getContext());
@@ -389,13 +419,19 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
 
         						//获取图片id
         						auto id = frame.value("tileid",0);
-        						//再遍历tiles，找到对应id的图片路径和图片尺寸，找到后载入Animation对象
+        						//再遍历tiles，找到对应id的图片路径、图片尺寸和图片碰撞盒，找到后载入Animation对象
         						for (const auto& tile2 : tileset["tiles"]) {
         							if (tile2["id"] == id) {
         								auto w = tile2.value("imagewidth",0.0f);
         								auto h = tile2.value("imageheight",0.0f);
         								auto texture_id = resolvePath(tile2["image"].get<std::string>(),file_path);
-        								animation->addFrame({0,0,w,h},duration,texture_id);
+        								SDL_FRect collider_rect;
+        								if (getColliderRect(tile2)) {//如果不包含自定义碰撞盒，使用图片尺寸最为碰撞盒
+        									collider_rect = getColliderRect(tile2).value();
+        								}else {
+        									collider_rect= SDL_FRect(0.0f,0.0f,w,h);
+        								}
+        								animation->addFrame({0,0,w,h},duration,texture_id,collider_rect);
         								break;
         							}
         						}
@@ -439,8 +475,26 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
 				//获取瓦片json信息
 				auto tile_json = getTileJsonByGid(gid);
 
-				//获取碰信息：如果是solid类型，则添加物理组件图片源矩形为碰撞盒
-				if (tile_info.type == component::TileType::SOLID) {
+				//获取碰信息：如果是对象有solid属性，表示地图平台
+        		if (auto is_solid = getTileProperty<bool>(object,"solid"); is_solid) {
+        			//判断是否有碰撞盒，没有则用图片作为碰撞盒
+        			if (auto rect = getColliderRect(tile_json);rect) {
+        				auto collider = std::make_unique<engine::physics::AABBCollider>(glm::vec2{rect -> w,rect ->h});
+        				game_object -> addComponent<component::ColliderComponent>(std::move(collider));
+        				auto* cc = game_object -> getComponent<component::ColliderComponent>();
+        				cc -> setOffset(glm::vec2{rect -> x,rect -> y});
+        			}else {
+        				auto collider = std::make_unique<engine::physics::AABBCollider>(src_size);
+        				game_object -> addComponent<engine::component::ColliderComponent>(std::move(collider));
+        			}
+
+        			//物理组件不受重力影响
+        			game_object -> addComponent<engine::component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),false);
+
+        			//设置标签方便物理引擎检索
+        			game_object -> setTag("solid");
+        		}
+				else if (tile_info.type == component::TileType::SOLID) {
 					auto collider = std::make_unique<engine::physics::AABBCollider>(src_size);
 					game_object -> addComponent<engine::component::ColliderComponent>(std::move(collider));
 					//物理组件不受重力影响

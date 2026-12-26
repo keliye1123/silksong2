@@ -7,6 +7,7 @@
 #include "SpriteComponent.h"
 #include <spdlog/spdlog.h>
 
+#include "ColliderComponent.h"
 #include "../render/Animation.h"
 
 engine::component::AnimationComponent::AnimationComponent(core::Context *context) {
@@ -41,8 +42,9 @@ void engine::component::AnimationComponent::playAnimation(const std::string &nam
 	//立即将精灵更新到第一帧
 	if (sprite_component_ && !current_animation_ -> isEmpty()) {
 		const auto& first_frame = current_animation_ -> getFrame(0.0f);
-		if (current_animation_ -> isMultiplSprite()) {//如果是多图片图块集，修改图片
+		if (current_animation_ -> isMultiplSprite()) {//如果是多图片图块集，修改图片和碰撞盒
 			sprite_component_ -> setSpriteById(first_frame.texture_id,first_frame.rect);
+			owner_ -> getComponent<engine::component::ColliderComponent>() -> setCollider(first_frame.collider_rect);
 		}else {//如果是单图片图块集，修改源矩形区域
 			sprite_component_ -> setSourceRect(first_frame.rect);
 		}
@@ -109,8 +111,9 @@ void engine::component::AnimationComponent::update(float time) {
 
 
 	//更新精灵组件的源矩形
-	if (current_animation_ -> isMultiplSprite()) {//如果是多图片图块集，修改图片
+	if (current_animation_ -> isMultiplSprite()) {//如果是多图片图块集，修改图片和矩形区域
 		sprite_component_ -> setSpriteById(current_frame.texture_id,current_frame.rect);
+		owner_ -> getComponent<engine::component::ColliderComponent>() -> setCollider(current_frame.collider_rect);
 	}else {//如果是单图片图块集，修改源矩形区域
 		sprite_component_ -> setSourceRect(current_frame.rect);
 	}

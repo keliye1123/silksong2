@@ -84,6 +84,11 @@ SDL_FRect engine::component::ColliderComponent::getWorldAABB() const {
 
 }
 
+void engine::component::ColliderComponent::setCollider(const SDL_FRect &collider_rect) {
+	collider_->setAABBsize({collider_rect.w, collider_rect.h,});
+	offset_ = {collider_rect.x, collider_rect.y};
+}
+
 void engine::component::ColliderComponent::init() {
     if (!owner_) {
         spdlog::error("ColliderComponent没有所有者");

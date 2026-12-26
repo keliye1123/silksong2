@@ -55,6 +55,8 @@ namespace engine::render {
 
     	void drawUIFilledRect(const engine::utils::Rect& rect,const engine::utils::FColor& color);
 
+    	void drawColliderRect(const engine::utils::Rect& rect,const engine::utils::FColor& color);
+
         void present(); //更新清屏封装
         void clearScreen();
 

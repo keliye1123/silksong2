@@ -29,6 +29,15 @@ void engine::render::Animation::addFrame(const SDL_FRect &rect, float duration,c
 	total_duration_ += duration;
 }
 
+void engine::render::Animation::addFrame(const SDL_FRect &rect, float duration, const std::string &texture_id,
+	const SDL_FRect &collider_rect) {
+	if (duration <= 0.0f) {
+		spdlog::warn("c尝试向动画：{}添加无效持续时间的动画帧",name_);
+	}
+	frames_.emplace_back(rect, duration,texture_id,collider_rect);
+	total_duration_ += duration;
+}
+
 const engine::render::AnimationFrame & engine::render::Animation::getFrame(float time) const {
 	if (frames_.empty()) {
 		spdlog::error("动画：{}没有帧，无法获取帧，name_");
