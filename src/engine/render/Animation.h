@@ -14,6 +14,7 @@ namespace engine::render {
 		SDL_FRect rect;
 		float duration;
 		std::string texture_id;		//多图片图块集使用
+		SDL_FRect collider_rect;	//多图片使用：碰撞盒矩形
 	};
 
 	class Animation {
@@ -37,6 +38,8 @@ namespace engine::render {
 		void addFrame(const SDL_FRect& rect,float duration);
 
 		void addFrame(const SDL_FRect& rect,float duration,const std::string& texture_id);
+
+		void addFrame(const SDL_FRect& rect,float duration,const std::string& texture_id,const SDL_FRect& collider_rect);
 
 		[[nodiscard]] const AnimationFrame& getFrame(float time) const;
 

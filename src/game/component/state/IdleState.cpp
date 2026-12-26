@@ -3,6 +3,8 @@
 //
 
 #include "IdleState.h"
+
+#include "JumpState.h"
 #include "WalkState.h"
 #include "../../../engine/component/PhysicsComponent.h"
 #include "../../../engine/core/Context.h"
@@ -23,7 +25,9 @@ std::unique_ptr<game::component::state::PlayerState> game::component::state::Idl
 	if (input_manager.isHovering("move_left") || input_manager.isHovering("move_right")) {
 		return std::make_unique<WalkState>(player_component_);
 	}
-
+	if (input_manager.isPressed("move_up")) {
+		return std::make_unique<JumpState>(player_component_);
+	}
 	return nullptr;
 
 }

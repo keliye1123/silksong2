@@ -41,11 +41,11 @@ namespace game::component {
 		bool is_dead_ = false;
 
 		//移动相关
-		float move_force_ = 200.0f;
-		float max_speed_ = 120.0f;
+		float move_force_ = 600.0f;
+		float max_speed_ = 360.0f;
 		float climb_speed_ = 100.0f;
 		float friction_factor_ = 0.85f;	//摩擦系数
-		float jump_vel_ = 350.0f;
+		float jump_vel_ = 700.0f;
 
 	public:
 		PlayerComponent(engine::core::Context* context);

@@ -9,7 +9,7 @@
  "margin":0,
  "name":"action",
  "spacing":0,
- "tilecount":34,
+ "tilecount":45,
  "tiledversion":"1.12.2",
  "tileheight":183,
  "tiles":[
@@ -51,6 +51,29 @@
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/AirDash\/0.png",
          "imageheight":112,
          "imagewidth":182,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":91,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":124,
+                     "x":44,
+                     "y":8
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            },
          "properties":[
                 {
                  "name":"animationName",
@@ -67,43 +90,204 @@
          "id":1,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/AirDash\/1.png",
          "imageheight":140,
-         "imagewidth":148
+         "imagewidth":148,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":118,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":99,
+                     "x":42,
+                     "y":10
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":2,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/AirDash\/2.png",
          "imageheight":146,
-         "imagewidth":147
+         "imagewidth":147,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":112,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":104,
+                     "x":41,
+                     "y":10
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":3,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/AirDash\/3.png",
          "imageheight":113,
-         "imagewidth":178
+         "imagewidth":178,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":80,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":91,
+                     "x":55,
+                     "y":32
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":4,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/AirDash\/4.png",
          "imageheight":145,
-         "imagewidth":139
+         "imagewidth":139,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":60,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":59,
+                     "x":29,
+                     "y":47
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":5,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/AirDash\/5.png",
          "imageheight":138,
-         "imagewidth":176
+         "imagewidth":176,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":58,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":63,
+                     "x":54,
+                     "y":24
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":6,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/AirDash\/6.png",
          "imageheight":131,
-         "imagewidth":185
+         "imagewidth":185,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":103,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":97,
+                     "x":52,
+                     "y":25
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":7,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/AirDash\/7.png",
          "imageheight":113,
-         "imagewidth":172
+         "imagewidth":172,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":97,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":87,
+                     "x":38,
+                     "y":10
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "animation":[
@@ -135,6 +319,29 @@
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_0\/0.png",
          "imageheight":162,
          "imagewidth":122,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":152,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":62,
+                     "x":30,
+                     "y":10
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            },
          "properties":[
                 {
                  "name":"animationName",
@@ -151,31 +358,146 @@
          "id":10,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_0\/1.png",
          "imageheight":183,
-         "imagewidth":364
+         "imagewidth":364,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":120,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":103,
+                     "x":138,
+                     "y":40
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":11,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_0\/2.png",
          "imageheight":178,
-         "imagewidth":321
+         "imagewidth":321,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":123,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":113,
+                     "x":129,
+                     "y":29
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":12,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_0\/3.png",
          "imageheight":178,
-         "imagewidth":300
+         "imagewidth":300,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":122,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":123,
+                     "x":116,
+                     "y":29
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":13,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_0\/4.png",
          "imageheight":144,
-         "imagewidth":174
+         "imagewidth":174,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":124,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":77,
+                     "x":66,
+                     "y":3
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":14,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_0\/5.png",
          "imageheight":166,
-         "imagewidth":152
+         "imagewidth":152,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":133,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":57,
+                     "x":45,
+                     "y":33
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "animation":[
@@ -207,6 +529,29 @@
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_1\/0.png",
          "imageheight":162,
          "imagewidth":122,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":152,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":62,
+                     "x":30,
+                     "y":10
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            },
          "properties":[
                 {
                  "name":"animationName",
@@ -223,31 +568,146 @@
          "id":16,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_1\/1.png",
          "imageheight":156,
-         "imagewidth":315
+         "imagewidth":315,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":116,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":114,
+                     "x":70,
+                     "y":11
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":17,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_1\/2.png",
          "imageheight":159,
-         "imagewidth":321
+         "imagewidth":321,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":124,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":128,
+                     "x":116,
+                     "y":6
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":18,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_1\/3.png",
          "imageheight":159,
-         "imagewidth":321
+         "imagewidth":321,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":124,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":128,
+                     "x":116,
+                     "y":6
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":19,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_1\/4.png",
          "imageheight":144,
-         "imagewidth":174
+         "imagewidth":174,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":124,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":77,
+                     "x":66,
+                     "y":3
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":20,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Attack_1\/5.png",
          "imageheight":166,
-         "imagewidth":152
+         "imagewidth":152,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":133,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":57,
+                     "x":45,
+                     "y":33
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "animation":[
@@ -279,6 +739,29 @@
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Idle\/0.png",
          "imageheight":164,
          "imagewidth":139,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":161.459836883178,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":99.4238103620255,
+                     "x":14.4012204424104,
+                     "y":1.38473273484715
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            },
          "properties":[
                 {
                  "name":"animationName",
@@ -295,31 +778,146 @@
          "id":22,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Idle\/1.png",
          "imageheight":164,
-         "imagewidth":139
+         "imagewidth":139,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":161.459836883178,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":99.4238103620255,
+                     "x":14.4012204424104,
+                     "y":1.38473273484715
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":23,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Idle\/2.png",
          "imageheight":164,
-         "imagewidth":139
+         "imagewidth":139,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":161.459836883178,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":99.4238103620255,
+                     "x":14.4012204424104,
+                     "y":1.38473273484715
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":24,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Idle\/3.png",
          "imageheight":164,
-         "imagewidth":139
+         "imagewidth":139,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":161.459836883178,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":99.4238103620255,
+                     "x":14.4012204424104,
+                     "y":1.38473273484715
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":25,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Idle\/4.png",
          "imageheight":164,
-         "imagewidth":139
+         "imagewidth":139,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":161.459836883178,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":99.4238103620255,
+                     "x":14.4012204424104,
+                     "y":1.38473273484715
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":26,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Idle\/5.png",
          "imageheight":164,
-         "imagewidth":139
+         "imagewidth":139,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":161.459836883178,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":99.4238103620255,
+                     "x":14.4012204424104,
+                     "y":1.38473273484715
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "animation":[
@@ -359,6 +957,29 @@
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Walk\/0.png",
          "imageheight":164,
          "imagewidth":124,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":156.197852490759,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":93.6079328756674,
+                     "x":12.4625946136244,
+                     "y":5.81587748635804
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            },
          "properties":[
                 {
                  "name":"animationName",
@@ -375,43 +996,338 @@
          "id":28,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Walk\/1.png",
          "imageheight":164,
-         "imagewidth":124
+         "imagewidth":124,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":156.197852490759,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":93.6079328756674,
+                     "x":12.4625946136244,
+                     "y":5.81587748635804
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":29,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Walk\/2.png",
          "imageheight":164,
-         "imagewidth":124
+         "imagewidth":124,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":156.197852490759,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":93.6079328756674,
+                     "x":12.4625946136244,
+                     "y":5.81587748635804
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":30,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Walk\/3.png",
          "imageheight":165,
-         "imagewidth":124
+         "imagewidth":124,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":156.197852490759,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":93.6079328756674,
+                     "x":12.4625946136244,
+                     "y":5.81587748635804
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":31,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Walk\/4.png",
          "imageheight":165,
-         "imagewidth":124
+         "imagewidth":124,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":156.197852490759,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":93.6079328756674,
+                     "x":12.4625946136244,
+                     "y":5.81587748635804
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":32,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Walk\/5.png",
          "imageheight":164,
-         "imagewidth":124
+         "imagewidth":124,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":156.197852490759,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":93.6079328756674,
+                     "x":12.4625946136244,
+                     "y":5.81587748635804
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":33,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Walk\/6.png",
          "imageheight":164,
-         "imagewidth":124
+         "imagewidth":124,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":156.197852490759,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":93.6079328756674,
+                     "x":12.4625946136244,
+                     "y":5.81587748635804
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":34,
          "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Walk\/7.png",
          "imageheight":164,
-         "imagewidth":123
+         "imagewidth":123,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "name":"",
+             "objects":[
+                    {
+                     "height":156.197852490759,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":93.6079328756674,
+                     "x":12.4625946136244,
+                     "y":5.81587748635804
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":35
+                }, 
+                {
+                 "duration":100,
+                 "tileid":36
+                }, 
+                {
+                 "duration":100,
+                 "tileid":37
+                }, 
+                {
+                 "duration":100,
+                 "tileid":38
+                }, 
+                {
+                 "duration":100,
+                 "tileid":39
+                }, 
+                {
+                 "duration":100,
+                 "tileid":40
+                }],
+         "id":35,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Jump\/0.png",
+         "imageheight":160,
+         "imagewidth":124,
+         "properties":[
+                {
+                 "name":"animationName",
+                 "type":"string",
+                 "value":"Jump"
+                }, 
+                {
+                 "name":"loop",
+                 "type":"bool",
+                 "value":false
+                }]
+        }, 
+        {
+         "id":36,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Jump\/1.png",
+         "imageheight":172,
+         "imagewidth":120
+        }, 
+        {
+         "id":37,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Jump\/2.png",
+         "imageheight":172,
+         "imagewidth":116
+        }, 
+        {
+         "id":38,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Jump\/3.png",
+         "imageheight":168,
+         "imagewidth":104
+        }, 
+        {
+         "id":39,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Jump\/4.png",
+         "imageheight":168,
+         "imagewidth":108
+        }, 
+        {
+         "id":40,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Jump\/5.png",
+         "imageheight":163,
+         "imagewidth":143
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":100,
+                 "tileid":41
+                }, 
+                {
+                 "duration":100,
+                 "tileid":42
+                }, 
+                {
+                 "duration":100,
+                 "tileid":43
+                }, 
+                {
+                 "duration":100,
+                 "tileid":44
+                }, 
+                {
+                 "duration":100,
+                 "tileid":45
+                }],
+         "id":41,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Fall\/0.png",
+         "imageheight":168,
+         "imagewidth":132,
+         "properties":[
+                {
+                 "name":"animationName",
+                 "type":"string",
+                 "value":"Fall"
+                }, 
+                {
+                 "name":"loop",
+                 "type":"bool",
+                 "value":false
+                }]
+        }, 
+        {
+         "id":42,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Fall\/1.png",
+         "imageheight":157,
+         "imagewidth":147
+        }, 
+        {
+         "id":43,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Fall\/2.png",
+         "imageheight":148,
+         "imagewidth":132
+        }, 
+        {
+         "id":44,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Fall\/3.png",
+         "imageheight":146,
+         "imagewidth":140
+        }, 
+        {
+         "id":45,
+         "image":"..\/..\/..\/images\/Player\/Animations\/PlayerAction\/Fall\/4.png",
+         "imageheight":152,
+         "imagewidth":148
         }],
  "tilewidth":364,
  "type":"tileset",

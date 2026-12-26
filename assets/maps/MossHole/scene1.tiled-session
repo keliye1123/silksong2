@@ -39,11 +39,14 @@
             "scaleInEditor": 1
         },
         "D:/my_space/game/SunnyLand/assets/maps/level1.tmj": {
-            "scale": 0.42410714285714285,
-            "selectedLayer": 0,
+            "expandedObjectLayers": [
+                6
+            ],
+            "scale": 3,
+            "selectedLayer": 4,
             "viewCenter": {
-                "x": 2219.9578947368427,
-                "y": 246.4000000000001
+                "x": 160.5,
+                "y": 229.16666666666669
             }
         },
         "D:/my_space/game/SunnyLand/assets/maps/prop.tsj": {
@@ -108,20 +111,20 @@
         },
         "scene1.tmj": {
             "expandedObjectLayers": [
-                6,
-                7,
                 2,
-                4
+                7,
+                4,
+                6
             ],
             "scale": 1,
             "selectedLayer": 4,
             "viewCenter": {
-                "x": 743.5,
-                "y": 354.5
+                "x": 307.5,
+                "y": 1067.5
             }
         }
     },
-    "last.imagePath": "D:/my_space/game/hk_game2/assets/images/Player/Animations/PlayerAction/Walk",
+    "last.imagePath": "D:/my_space/game/hk_game2/assets/images/Player/Animations/PlayerAction/Fall",
     "map.lastUsedFormat": "json",
     "map.tileHeight": 36,
     "map.width": 40,
@@ -130,8 +133,9 @@
         "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj"
     ],
     "project": "scene1.tiled-project",
-    "property.type": "float",
+    "property.type": "bool",
     "recentFiles": [
+        "D:/my_space/game/SunnyLand/assets/maps/level1.tmj",
         "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj",
         "scene1.tmj",
         "D:/my_space/game/hk_game2/assets/maps/title1.tmj",
@@ -142,9 +146,9 @@
         "Animations/grass_1.tsj",
         "Animations/grass_0.tsj",
         "BackGround.tsj",
-        "Environment.tsj",
-        "PlatForm.tsj"
+        "Environment.tsj"
     ],
+    "resizeMap.removeObjects": false,
     "tileset.lastUsedFormat": "json",
     "tileset.tileSize": {
         "height": 32,

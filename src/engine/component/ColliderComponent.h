@@ -55,6 +55,7 @@ namespace engine::component {
         void setOffset(glm::vec2 offset){offset_ = offset;}
         void setTrigger(bool trigger){is_trigger_ = trigger;}
         void setActive(bool active){is_active_ = active;}
+    	void setCollider(const SDL_FRect& collider_rect );
 
         void init() override;
 

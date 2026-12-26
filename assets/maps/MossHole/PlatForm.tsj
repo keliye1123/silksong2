@@ -16,55 +16,271 @@
          "id":0,
          "image":"..\/..\/images\/MossHole\/PlatForm\/fung_plat_float_01.png",
          "imageheight":236,
-         "imagewidth":170
+         "imagewidth":170,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":141.796632048348,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":153.705333568034,
+                     "x":10.2470222378689,
+                     "y":20.2170979287684
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":1,
          "image":"..\/..\/images\/MossHole\/PlatForm\/fung_plat_float_02.png",
          "imageheight":227,
-         "imagewidth":169
+         "imagewidth":169,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":153.428387021064,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":145.95083025289,
+                     "x":9.41618259696063,
+                     "y":9.41618259696063
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":2,
          "image":"..\/..\/images\/MossHole\/PlatForm\/fung_plat_float_03.png",
          "imageheight":185,
-         "imagewidth":210
+         "imagewidth":210,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":166.444874728628,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":187.215865751335,
+                     "x":9.41618259696063,
+                     "y":10.5239687848384
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":3,
          "image":"..\/..\/images\/MossHole\/PlatForm\/fung_plat_float_04.png",
          "imageheight":278,
-         "imagewidth":160
+         "imagewidth":160,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":221.834184122514,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":142.627471689257,
+                     "x":7.20061022120519,
+                     "y":11.6317549727161
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":4,
          "image":"..\/..\/images\/MossHole\/PlatForm\/fung_plat_float_05.png",
          "imageheight":132,
-         "imagewidth":187
+         "imagewidth":187,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":68.1288505544798,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":169.768233292261,
+                     "x":7.75450331514405,
+                     "y":6.64671712726633
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":5,
          "image":"..\/..\/images\/MossHole\/PlatForm\/fung_plat_float_06.png",
          "imageheight":120,
-         "imagewidth":402
+         "imagewidth":402,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":90.0076277650648,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":391.325470867805,
+                     "x":2.49251892272487,
+                     "y":16.3398462711964
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":6,
          "image":"..\/..\/images\/MossHole\/PlatForm\/fung_plat_float_07.png",
          "imageheight":69,
-         "imagewidth":144
+         "imagewidth":144,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":59.5435075984275,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":137.365487296837,
+                     "x":2.21557237575544,
+                     "y":4.98503784544975
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":7,
          "image":"..\/..\/images\/MossHole\/PlatForm\/fung_plat_float_08.png",
          "imageheight":80,
-         "imagewidth":152
+         "imagewidth":152,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":68.6827436484187,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":143.181364783195,
+                     "x":4.98503784544975,
+                     "y":6.3697705802969
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":8,
          "image":"..\/..\/images\/MossHole\/PlatForm\/fung_plat_float_09.png",
          "imageheight":80,
-         "imagewidth":288
+         "imagewidth":288,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":71.7291556650824,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":279.439065892155,
+                     "x":3.87725165757202,
+                     "y":4.70809129848031
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }],
  "tilewidth":402,
  "type":"tileset",

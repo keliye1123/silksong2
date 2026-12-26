@@ -46,6 +46,10 @@ void game::scene::MossHoleScene1::init() {
 		return;
 	}
 
+	findGameObjectByName("stream1")->getComponent<engine::component::AnimationComponent>()->playAnimation("stream");
+	findGameObjectByName("stream2")->getComponent<engine::component::AnimationComponent>()->playAnimation("stream");
+	findGameObjectByName("stream3")->getComponent<engine::component::AnimationComponent>()->playAnimation("stream");
+	findGameObjectByName("stream4")->getComponent<engine::component::AnimationComponent>()->playAnimation("stream");
 	findGameObjectByName("player")->getComponent<engine::component::AnimationComponent>()->playAnimation("AirDash");
 	findGameObjectByName("plant1")->getComponent<engine::component::AnimationComponent>()->playAnimation("grass_0");
 	findGameObjectByName("plant2")->getComponent<engine::component::AnimationComponent>()->playAnimation("grass_3");
@@ -66,6 +70,15 @@ bool game::scene::MossHoleScene1::initLevel() {
 		spdlog::error("加载MossHoleScene1失败");
 		return false;
 	}
+
+	//设置相机边界
+	auto world_size = glm::vec2(85*32,40*36);
+	context_.getCamera().setBoundaryPosition(glm::vec2{0.0f,0.0f});
+	context_.getCamera().setBoundarySize(world_size);
+	context_.getCamera().setPosition(glm::vec2(0.0f,0.0f));//开始时重置相机位置，以免切换晃动
+	//设置世界边界
+	context_.getPhysicsEngine().setWorldBounds({0.0f,0.0f,world_size.x,world_size.y});
+
 
 	spdlog::trace("关卡初始化成功");
 	return true;

@@ -7,6 +7,7 @@
 #include <spdlog/spdlog.h>
 
 #include "IdleState.h"
+#include "JumpState.h"
 #include "../../../engine/core/Context.h"
 #include "../../../engine/input/InputManager.h"
 #include "../../../engine/component/PhysicsComponent.h"
@@ -25,6 +26,9 @@ std::unique_ptr<game::component::state::PlayerState> game::component::state::Wal
 	auto& input_manager = context.getInputManager();
 	auto physics_component = player_component_ -> getPhysicsComponent();
 	auto sprite_component = player_component_ -> getSpriteComponent();
+	if (input_manager.isPressed("move_up")) {
+		return std::make_unique<JumpState>(player_component_);
+	}
 	if (input_manager.isHovering("move_left")) {
 		if (physics_component -> getVelocity().x > 0.0f) {
 			physics_component -> setVelocityX(0.0f);
