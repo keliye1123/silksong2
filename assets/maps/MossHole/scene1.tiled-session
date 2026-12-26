@@ -43,10 +43,10 @@
                 6
             ],
             "scale": 3,
-            "selectedLayer": 4,
+            "selectedLayer": 0,
             "viewCenter": {
                 "x": 160.5,
-                "y": 229.16666666666669
+                "y": 164.16666666666669
             }
         },
         "D:/my_space/game/SunnyLand/assets/maps/prop.tsj": {
@@ -119,7 +119,7 @@
             "scale": 1,
             "selectedLayer": 4,
             "viewCenter": {
-                "x": 307.5,
+                "x": 1462.5,
                 "y": 1067.5
             }
         }

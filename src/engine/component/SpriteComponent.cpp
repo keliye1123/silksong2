@@ -18,10 +18,11 @@
 namespace engine::component {
     SpriteComponent::SpriteComponent(core::Context *context, const std::string &texture_id,
         utils::Alignment alignment, std::optional<SDL_FRect> source_rect_opt,
-        bool is_flipped
+        bool is_flipped,glm::vec2 scroll_factor
         ):
     sprite_(texture_id, source_rect_opt,is_flipped),
-    alignment_(alignment)
+    alignment_(alignment),
+	scroll_factor_(scroll_factor)
     {
         context_ = context;
 
@@ -32,15 +33,17 @@ namespace engine::component {
     }
 
     SpriteComponent::SpriteComponent(core::Context *context, render::Sprite &&sprite,
-        utils::Alignment alignment):
+        utils::Alignment alignment,glm::vec2 scroll_factor):
     sprite_(std::move(sprite)),
-    alignment_(alignment)
+    alignment_(alignment),
+	scroll_factor_(scroll_factor)
     {
         context_ = context;
     }
 
-    SpriteComponent::SpriteComponent(core::Context *context, glm::vec2 dst_size, utils::Alignment alignment)
-	    :alignment_(alignment)
+    SpriteComponent::SpriteComponent(core::Context *context, glm::vec2 dst_size, utils::Alignment alignment,glm::vec2 scroll_factor)
+	    :alignment_(alignment),
+	scroll_factor_(scroll_factor)
 	{
     	dst_size_ = dst_size;
     	context_ = context;
@@ -138,7 +141,7 @@ namespace engine::component {
         float rotation_degrees = transform_->getRotation();
 
         // 执行绘制
-        context_ -> getRender().drawSprite( sprite_, pos, scale, rotation_degrees);
+        context_ -> getRender().drawSprite( sprite_, pos, scale, rotation_degrees,1.0f,scroll_factor_);
 
 		#ifdef DEBUG_MODE
     	//绘制碰撞盒空心矩形

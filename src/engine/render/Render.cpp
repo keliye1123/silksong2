@@ -41,7 +41,7 @@ namespace engine::render {
         return screen_pos + camera_ -> getPosition();
     }
 
-    void Render::drawSprite(const Sprite &sprite, const glm::vec2 &world_pos, const glm::vec2 &scale, double angle,float alpha) {
+    void Render::drawSprite(const Sprite &sprite, const glm::vec2 &world_pos, const glm::vec2 &scale, double angle,float alpha,glm::vec2 scroll_factor) {
         auto texture = resource_manager_->getTexture(sprite.getSourceID());
         if (!texture) {
             spdlog::error("无法获取ID{}的纹理",sprite.getSourceID());
@@ -52,7 +52,7 @@ namespace engine::render {
             spdlog::error("无法获得精灵图的源矩形:{}",sprite.getSourceID());
             return;
         }
-        glm::vec2 pos_screen = worldToScreen(world_pos);
+        glm::vec2 pos_screen = worldToScreenWithParallax(world_pos,scroll_factor);
         float scale_w = src_rect.value().w * scale.x;
         float scale_h = src_rect.value().h * scale.y;
 

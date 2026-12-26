@@ -72,12 +72,12 @@ bool game::scene::MossHoleScene1::initLevel() {
 	}
 
 	//设置相机边界
-	auto world_size = glm::vec2(85*32,40*36);
-	context_.getCamera().setBoundaryPosition(glm::vec2{0.0f,0.0f});
+	auto world_size = glm::vec2(84*32,40*36);
+	context_.getCamera().setBoundaryPosition(glm::vec2{context_.getCamera().getSize().x - world_size.x,context_.getCamera().getSize().y - world_size.y});
 	context_.getCamera().setBoundarySize(world_size);
 	context_.getCamera().setPosition(glm::vec2(0.0f,0.0f));//开始时重置相机位置，以免切换晃动
 	//设置世界边界
-	context_.getPhysicsEngine().setWorldBounds({0.0f,0.0f,world_size.x,world_size.y});
+	context_.getPhysicsEngine().setWorldBounds({context_.getCamera().getSize().x - world_size.x,context_.getCamera().getSize().y - world_size.y,world_size.x,world_size.y});
 
 
 	spdlog::trace("关卡初始化成功");

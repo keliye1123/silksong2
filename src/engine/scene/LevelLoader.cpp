@@ -148,6 +148,8 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         spdlog::error("对象图层：{}缺少objects属性",layer_json.value("name","Unnamed"));
         return;
     }
+	//获取视差因子
+	const glm::vec2& scroll_factor = glm::vec2(layer_json.value("parallaxx",1.0f),layer_json.value("parallaxy",1.0f));
 
     const auto& objects = layer_json["objects"];
 
@@ -304,7 +306,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
 
         			auto game_object = std::make_unique<object::GameObject>(object_name);
         			game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
-        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(sprite));
+        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(sprite),utils::Alignment::NONE,scroll_factor);
 
         			//添加ColliderComponent
         			//单图片动画以绘制区域作为碰撞盒
@@ -378,7 +380,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
 
         			auto game_object = std::make_unique<object::GameObject>(object_name);
         			game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,glm::vec2(scale.value()),rotation);
-        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),dst_size);
+        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),dst_size,utils::Alignment::NONE,scroll_factor);
 
         			//添加ColliderComponent
         			//初始偏移量为0，碰撞矩形区域默认为绘制区域，后续动画更新后更改
@@ -470,7 +472,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
 
 				auto game_object = std::make_unique<object::GameObject>(object_name);
 				game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
-				game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(tile_info.sprite));
+				game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(tile_info.sprite),utils::Alignment::NONE,scroll_factor);
 
 				//获取瓦片json信息
 				auto tile_json = getTileJsonByGid(gid);

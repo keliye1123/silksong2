@@ -47,7 +47,7 @@ namespace engine::render {
         [[nodiscard]] glm::vec2 worldToScreenWithParallax(const glm::vec2& world_pos,const glm::vec2& parallax) const;
         [[nodiscard]] glm::vec2 screenToWorld(const glm::vec2& screen_pos) const;
 
-        void drawSprite(const Sprite& sprite,const glm::vec2& world_pos,const glm::vec2& scale = glm::vec2(1,1),double angle = 0.0f,float alpha = 1.0f);
+        void drawSprite(const Sprite& sprite,const glm::vec2& world_pos,const glm::vec2& scale = glm::vec2(1,1),double angle = 0.0f,float alpha = 1.0f,glm::vec2 scroll_factor = glm::vec2(1.0f,1.0f));
 
         void drawParallax(const Sprite& sprite,const glm::vec2& world_pos,const glm::vec2& scroll_factor,const glm::bvec2& repeat = {true,true},const glm::vec2& scale = glm::vec2(1,1));
 
