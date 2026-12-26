@@ -60,6 +60,7 @@ void engine::physics::PhysicsEngine::update(float dt) {
             it ->addForce(gravity_* it -> getMass());
         }
 
+    	//TODO
         if (dt > 0.01f) break;//刚开始太大，要停一下
         it -> setVelocity(it -> getVelocity() + (it -> getForce() / it->getMass()) * dt );
         it -> clearForce();
@@ -111,24 +112,33 @@ void engine::physics::PhysicsEngine::checkObjectCollisions() {
 void engine::physics::PhysicsEngine::resolveTileCollisions(component::PhysicsComponent *pc, float delta_time) {
     auto* obj = pc -> getOwner();
     if (!obj) return;
+
     auto* tc = obj -> getComponent<component::TransfromComponent>();
+	if (!tc) return;
+
     auto* cc = obj -> getComponent<component::ColliderComponent>();
-    if (!tc ||cc -> isTrigger()) return;
+
+
+	auto ds = pc -> getVelocity() * delta_time;
+	//如果没有碰撞组件或者碰撞组件未启用，直接计算移动
+	if (!cc || !cc -> isActive()) {
+		tc -> translate(ds);
+		pc -> setVelocity(glm::clamp(pc -> getVelocity(), -max_speed_,max_speed_));
+		return;
+	}
+
+	//碰撞组件为触发器不用移动
+    if (cc -> isTrigger()) return;
+
     auto world_aabb = cc -> getWorldAABB();
     glm::vec2 obj_pos = {world_aabb.x,world_aabb.y};
     glm::vec2 obj_size = {world_aabb.w,world_aabb.h};
     if (obj_size.x <= 0.0f || obj_size.y <= 0.0f) return;
 
     auto tolerance = 1.0f;  //检查右边缘和下边缘时，需要减1像素
-    auto ds = pc -> getVelocity() * delta_time;
 
     auto new_obj_pos = obj_pos + ds;
 
-	if (!cc -> isActive()) {
-		tc -> translate(ds);
-		pc -> setVelocity(glm::clamp(pc -> getVelocity(), -max_speed_,max_speed_));
-		return;
-	}
 
     for (auto* layer : collision_tile_layers_) {
         if (!layer) continue;
@@ -320,24 +330,28 @@ float engine::physics::PhysicsEngine::getTileHeightAtWidth(float width, componen
 
 void engine::physics::PhysicsEngine::applyWorldBounds(component::PhysicsComponent *pc) {
     auto* obj = pc -> getOwner();
+	if (!obj) return;
     auto* cc = obj -> getComponent<component::ColliderComponent>();
+	if (!cc) return;
     auto* tc = obj -> getComponent<component::TransfromComponent>();
+	if (!tc) return;
+
     auto world_aabb = cc -> getWorldAABB();
     glm::vec2 obj_pos = {world_aabb.x,world_aabb.y};
     glm::vec2 obj_size = {world_aabb.w,world_aabb.h};
 
     //检查左边界
-    if (obj_pos.x < world_bounds_ -> x) {
+    if (world_bounds_.has_value() && obj_pos.x < world_bounds_ -> x) {
         pc -> setVelocityX(0.0f);
         obj_pos.x = world_bounds_ -> x;
     }
     //检查上边界
-    if (obj_pos.y < world_bounds_ -> y) {
+    if (world_bounds_.has_value() && obj_pos.y < world_bounds_ -> y) {
         pc -> setVelocityY(0.0f);
         obj_pos.y = world_bounds_ -> y;
     }
     //检查右边界
-    if (obj_pos.x + obj_size.x > world_bounds_ -> x + world_bounds_ -> w) {
+    if (world_bounds_.has_value() && obj_pos.x + obj_size.x > world_bounds_ -> x + world_bounds_ -> w) {
         pc -> setVelocityX(0.0f);
         obj_pos.x = world_bounds_ -> x + world_bounds_ -> w - obj_size.x;
     }

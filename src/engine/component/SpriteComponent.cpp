@@ -83,7 +83,7 @@ namespace engine::component {
     }
 
     void SpriteComponent::setSpriteById(const std::string& texture_id, const std::optional<SDL_FRect>& source_rect_opt) {
-    	transform_->setScale(dst_size_ / glm::vec2(source_rect_opt.value().w, source_rect_opt.value().h));
+
         sprite_.setSourceID(texture_id);
         sprite_.setSrcRect(source_rect_opt);
         updateSpriteSize();

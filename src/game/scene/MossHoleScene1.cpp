@@ -5,7 +5,20 @@
 #include "MossHoleScene1.h"
 #include "../../engine/scene/LevelLoader.h"
 #include "../../engine/object/GameObject.h"
+#include "../../engine/core/Context.h"
+#include "../../engine/render/Camera.h"
+#include "../../engine/input/InputManager.h"
+#include "../../engine/scene/SceneManager.h"
+#include "../component/PlayerComponent.h"
+#include "../component/state/PlayerState.h"
+#include "../../engine/core/GameState.h"
+
+
 #include <spdlog/spdlog.h>
+
+namespace game::component {
+	class PlayerComponent;
+}
 
 game::scene::MossHoleScene1::MossHoleScene1(engine::scene::SceneManager &scene_manager, engine::core::Context &context)
 :Scene("title2Scene",scene_manager, context)
@@ -14,15 +27,71 @@ game::scene::MossHoleScene1::MossHoleScene1(engine::scene::SceneManager &scene_m
 }
 
 void game::scene::MossHoleScene1::init() {
-	engine::scene::LevelLoader level_loader;
-	if (!level_loader.levelLoader("../assets/maps/MossHole/scene1.tmj",*this)) {
-		spdlog::error("加载MossHoleScene1失败");
+	if (is_initialized_) {
+		spdlog::error("GameScene已经初始化过了，重复调用init()。");
 		return;
 	}
-	findGameObjectByName("player2")->getComponent<engine::component::AnimationComponent>()->playAnimation("Attack_0");
+	spdlog::trace("GameScene初始化开始");
+	context_.getGameState().setState(engine::core::State::Playing);
+
+
+	if (!initLevel()) {
+		spdlog::error("关卡初始化失败");
+		context_.getInputManager().setShouldQuit(true);
+		return;
+	}
+	if (!initPlayer()) {
+		spdlog::error("玩家初始化失败");
+		context_.getInputManager().setShouldQuit(true);
+		return;
+	}
+
+	findGameObjectByName("player")->getComponent<engine::component::AnimationComponent>()->playAnimation("AirDash");
 	findGameObjectByName("plant1")->getComponent<engine::component::AnimationComponent>()->playAnimation("grass_0");
 	findGameObjectByName("plant2")->getComponent<engine::component::AnimationComponent>()->playAnimation("grass_3");
 
 	Scene::init();
 	spdlog::trace("MossHoleScene1初始化完成");
+}
+
+void game::scene::MossHoleScene1::handleInput() {
+	Scene::handleInput();
+
+}
+
+bool game::scene::MossHoleScene1::initLevel() {
+	//加载关卡
+	engine::scene::LevelLoader level_loader;
+	if (!level_loader.levelLoader("../assets/maps/MossHole/scene1.tmj",*this)) {
+		spdlog::error("加载MossHoleScene1失败");
+		return false;
+	}
+
+	spdlog::trace("关卡初始化成功");
+	return true;
+}
+
+bool game::scene::MossHoleScene1::initPlayer() {
+	player_ = findGameObjectByName("player");
+	if (!player_) {
+		spdlog::error("未找到玩家对象");
+		return false;
+	}
+
+	//添加PlayerComponent到玩家
+	auto player_component = player_-> addComponent<component::PlayerComponent>(&this -> getContext());
+	if (!player_component) {
+		spdlog::error("无法添加PlayerComponent到玩家对象");
+		return false;
+	}
+
+	//相机跟随玩家
+	auto* player_transform = player_ -> getComponent<engine::component::TransfromComponent>();
+	if (!player_transform) {
+		spdlog::error("玩家对象没有 Transform组件，无法设置相机目标");
+	}
+	context_.getCamera().setTarget(player_transform);
+
+	spdlog::trace("Player初始化完成");
+	return true;
 }

@@ -306,6 +306,12 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         			game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
         			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(sprite));
 
+        			//添加ColliderComponent
+        			//TODO
+
+        			//添加PhysicsComponent，默认不受重力影响
+        			game_object -> addComponent<component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),false);
+
         			//添加AnimationComponent
         			auto* ac = game_object -> addComponent<component::AnimationComponent>(&scene.getContext());
         			//遍历当前图块集中的tiles对象,每个对象作为一个Animation
@@ -352,12 +358,18 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         			auto dst_size = glm::vec2(object.value("width",0.0f),object.value("height",0.0f));
         			pos = glm::vec2(pos.x, pos.y - dst_size.y);
         			auto rotation = object.value("rotation",0.0f);
-
+        			auto scale = getTileProperty<float>(object,"scale");
         			const std::string& object_name = object.value("name","");
 
         			auto game_object = std::make_unique<object::GameObject>(object_name);
-        			game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,glm::vec2(1.0f),rotation);
+        			game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,glm::vec2(scale.value()),rotation);
         			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),dst_size);
+
+        			//添加ColliderComponent
+        			//TODO
+
+        			//添加PhysicsComponent，默认不受重力影响
+        			game_object -> addComponent<component::PhysicsComponent>(&scene.getContext().getPhysicsEngine(),false);
 
         			//添加AnimationComponent
         			auto* ac = game_object -> addComponent<component::AnimationComponent>(&scene.getContext());

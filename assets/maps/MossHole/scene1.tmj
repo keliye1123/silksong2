@@ -683,14 +683,20 @@
                  "gid":191,
                  "height":162,
                  "id":132,
-                 "name":"player2",
+                 "name":"player",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"scale",
+                         "type":"float",
+                         "value":1
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":122,
-                 "x":720,
-                 "y":271
+                 "x":725,
+                 "y":598
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1456,7 +1462,7 @@
          "y":0
         }],
  "nextlayerid":12,
- "nextobjectid":133,
+ "nextobjectid":137,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

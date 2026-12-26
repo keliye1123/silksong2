@@ -11,6 +11,9 @@ namespace game::scene {
 
 	class MossHoleScene1 final : public engine::scene::Scene{
 
+	private:
+		engine::object::GameObject* player_ = nullptr;
+
 	public:
 		MossHoleScene1(engine::scene::SceneManager& scene_manager, engine::core::Context& context);
 		~MossHoleScene1() override = default;
@@ -21,8 +24,11 @@ namespace game::scene {
 		MossHoleScene1& operator=(MossHoleScene1&&) = delete;
 
 		void init() override;
+		void handleInput() override;
 
 	private:
+		bool initLevel();
+		bool initPlayer();
 
 	};
 
