@@ -21,17 +21,17 @@ namespace game::component {
 }
 
 game::scene::MossHoleScene1::MossHoleScene1(engine::scene::SceneManager &scene_manager, engine::core::Context &context)
-:Scene("title2Scene",scene_manager, context)
+:Scene("MossHoleScene1",scene_manager, context)
 {
 	spdlog::trace("MossHoleScene1创建");
 }
 
 void game::scene::MossHoleScene1::init() {
 	if (is_initialized_) {
-		spdlog::error("GameScene已经初始化过了，重复调用init()。");
+		spdlog::error("MossHoleScene1已经初始化过了，重复调用init()。");
 		return;
 	}
-	spdlog::trace("GameScene初始化开始");
+	spdlog::trace("MossHoleScene1初始化开始");
 	context_.getGameState().setState(engine::core::State::Playing);
 
 
@@ -53,6 +53,8 @@ void game::scene::MossHoleScene1::init() {
 	findGameObjectByName("player")->getComponent<engine::component::AnimationComponent>()->playAnimation("AirDash");
 	findGameObjectByName("plant1")->getComponent<engine::component::AnimationComponent>()->playAnimation("grass_0");
 	findGameObjectByName("plant2")->getComponent<engine::component::AnimationComponent>()->playAnimation("grass_3");
+	findGameObjectByName("plant3")->getComponent<engine::component::AnimationComponent>()->playAnimation("grass_1");
+
 
 	Scene::init();
 	spdlog::trace("MossHoleScene1初始化完成");

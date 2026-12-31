@@ -38,6 +38,7 @@ namespace engine::component {
         glm::vec2 offset_ = {0.0f, 0.0f};
     	glm::vec2 dst_size_ = {0.0f, 0.0f};	//绘制区域的大小，在使用多图片动画时有用
     	glm::vec2 scroll_factor_ = {1.0f,1.0f};	//视差因子，默认为1
+    	float alpha_ = 1.0f;
         bool is_hidden_ = false;
 
     public:
@@ -47,21 +48,24 @@ namespace engine::component {
             utils::Alignment alignment = utils::Alignment::NONE,
             std::optional<SDL_FRect> source_rect_opt = std::nullopt,
             bool is_flipped = false,
-            glm::vec2 scroll_factor = glm::vec2(1.0f, 1.0f)
+            glm::vec2 scroll_factor = glm::vec2(1.0f, 1.0f),
+            float alpha_ = 1.0f
             );
 
         SpriteComponent(
            core::Context* context,
            render::Sprite&& sprite,
            utils::Alignment alignment = utils::Alignment::NONE,
-           glm::vec2 scroll_factor = glm::vec2(1.0f, 1.0f)
+           glm::vec2 scroll_factor = glm::vec2(1.0f, 1.0f),
+           float alpha_ = 1.0f
            );
 
     	SpriteComponent(
 		   core::Context* context,
 		   glm::vec2 dst_size,
 		   utils::Alignment alignment = utils::Alignment::NONE,
-		   glm::vec2 scroll_factor = glm::vec2(1.0f, 1.0f)
+		   glm::vec2 scroll_factor = glm::vec2(1.0f, 1.0f),
+		   float alpha_ = 1.0f
 		   );
 
         ~SpriteComponent() override = default;

@@ -59,12 +59,12 @@ namespace engine::scene {
 
         //根据gid获取瓦片json
 
-        std::optional<nlohmann::json> getTileJsonByGid(int gid)const;
+        [[nodiscard]] std::optional<nlohmann::json> getTileJsonByGid(int gid)const;
 
         component::TileType getTileType(const nlohmann::json& tile_json);
         component::TileType getTileTypeById(const nlohmann::json& tileset_json,int local_id);
 
-        component::TileInfo getTileInByGid(int gid);
+        component::TileInfo getTileInByGid(int gid,bool is_flip);
 
         void loadTileset(const std::string& tileset_path,int first_gid);
 
@@ -72,6 +72,11 @@ namespace engine::scene {
         std::string resolvePath(const std::string& relative_path,const std::string& file_path);
 
     	bool isAnimationObject(int gid);
+
+    	//解析gid判断其是否左右翻转
+    	//TODO
+    	//后面可修改判断更多翻转类型
+    	bool isFlip(int gid){return (gid & 0x80000000) != 0;}
     };
 }
 

@@ -24,7 +24,7 @@
          "opacity":1,
          "parallaxx":0.2,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }, 
@@ -50,13 +50,14 @@
          "opacity":1,
          "parallaxx":0.5,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }, 
         {
          "draworder":"topdown",
          "id":8,
+         "locked":true,
          "name":"more_back",
          "objects":[
                 {
@@ -231,7 +232,7 @@
          "opacity":1,
          "parallaxx":0.7,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }, 
@@ -451,14 +452,13 @@
                 }],
          "opacity":1,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }, 
         {
          "draworder":"topdown",
          "id":7,
-         "locked":true,
          "name":"land",
          "objects":[
                 {
@@ -793,8 +793,21 @@
                  "type":"",
                  "visible":true,
                  "width":122,
-                 "x":544,
-                 "y":568
+                 "x":786,
+                 "y":177.333333333333
+                }, 
+                {
+                 "gid":104,
+                 "height":134,
+                 "id":149,
+                 "name":"plant3",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":147.666666666667,
+                 "x":-228.333333333333,
+                 "y":620
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -805,7 +818,6 @@
         {
          "draworder":"topdown",
          "id":2,
-         "locked":true,
          "name":"front",
          "objects":[
                 {
@@ -1135,7 +1147,7 @@
                 }],
          "opacity":1,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }, 
@@ -1368,13 +1380,14 @@
                 }],
          "opacity":1,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }, 
         {
          "draworder":"topdown",
          "id":9,
+         "locked":true,
          "name":"more_more_front",
          "objects":[
                 {
@@ -1671,12 +1684,12 @@
                 }],
          "opacity":1,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }],
  "nextlayerid":13,
- "nextobjectid":149,
+ "nextobjectid":150,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

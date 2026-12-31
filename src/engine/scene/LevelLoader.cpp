@@ -130,7 +130,7 @@ void engine::scene::LevelLoader::loadTileLayer(const nlohmann::json &layer_json,
 
     //根据id获取必要信息，并依次填充 tileInfo vector
     for (const auto & gid: data) {
-        tiles.push_back(getTileInByGid(gid));
+        tiles.push_back(getTileInByGid(gid,false));
     }
 
     //获取图层名称
@@ -154,8 +154,14 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
     const auto& objects = layer_json["objects"];
 
     for (const auto & object: objects) {
-        //获取对象GID
+    	//获取对象的透明度
+    	float alpha = object.value("opacity",1.0f);
+
+        //获取对象GID并判断是否反转
         auto gid = object.value("gid",0);
+    	bool is_flip = isFlip(gid);
+    	gid = gid & 0x0fffffff;//翻转标记存在高四位，去除高四位获取真正的gid;
+
         if (gid == 0) {	//如果gid为0表示不存在，代表自己绘制的形状
             //非矩形对象会有额外标识
         	if (object.value("point",false)) {
@@ -286,7 +292,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
 						tileset.value("tilewidth",0.0f),
 						tileset.value("tileheight",0.0f)
 					};
-        			render::Sprite sprite(texture_id,texture_rect);
+        			render::Sprite sprite(texture_id,texture_rect,is_flip);
         			auto tile_type = getTileTypeById(tileset,local_id);
 
         			auto pos = glm::vec2(object.value("x",0.0f),object.value("y",0.0f));
@@ -306,7 +312,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
 
         			auto game_object = std::make_unique<object::GameObject>(object_name);
         			game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
-        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(sprite),utils::Alignment::NONE,scroll_factor);
+        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(sprite),utils::Alignment::NONE,scroll_factor,alpha);
 
         			//添加ColliderComponent
         			//单图片动画以绘制区域作为碰撞盒
@@ -380,7 +386,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
 
         			auto game_object = std::make_unique<object::GameObject>(object_name);
         			game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,glm::vec2(scale.value()),rotation);
-        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),dst_size,utils::Alignment::NONE,scroll_factor);
+        			game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),dst_size,utils::Alignment::NONE,scroll_factor,alpha);
 
         			//添加ColliderComponent
         			//初始偏移量为0，碰撞矩形区域默认为绘制区域，后续动画更新后更改
@@ -449,7 +455,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
         	}
         	//图块集不属于动画类
         	else{
-        		auto tile_info = getTileInByGid(gid);
+        		auto tile_info = getTileInByGid(gid,is_flip);
         		if (tile_info.sprite.getSourceID().empty()) {
         			spdlog::error("gid为{}的瓦片没有图像纹理",gid);
         			continue;
@@ -472,7 +478,7 @@ void engine::scene::LevelLoader::loadObjectLayer(const nlohmann::json &layer_jso
 
 				auto game_object = std::make_unique<object::GameObject>(object_name);
 				game_object -> addComponent<component::TransfromComponent>(&scene.getContext(),pos,scale,rotation);
-				game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(tile_info.sprite),utils::Alignment::NONE,scroll_factor);
+				game_object -> addComponent<component::SpriteComponent>(&scene.getContext(),std::move(tile_info.sprite),utils::Alignment::NONE,scroll_factor,alpha);
 
 				//获取瓦片json信息
 				auto tile_json = getTileJsonByGid(gid);
@@ -754,7 +760,7 @@ engine::component::TileType engine::scene::LevelLoader::getTileTypeById(const nl
     return component::TileType::NORMAL;
 }
 
-engine::component::TileInfo engine::scene::LevelLoader::getTileInByGid(int gid) {
+engine::component::TileInfo engine::scene::LevelLoader::getTileInByGid(int gid,bool is_flip) {
     if (gid == 0) {
         return {};
     }
@@ -788,7 +794,7 @@ engine::component::TileInfo engine::scene::LevelLoader::getTileInByGid(int gid) 
             static_cast<float>(tile_size_.x),
             static_cast<float>(tile_size_.y)
         };
-        render::Sprite sprite(texture_id,texture_rect);
+        render::Sprite sprite(texture_id,texture_rect,is_flip);
         auto tile_type = getTileTypeById(tileset,local_id);
         return {sprite,tile_type};
     }
@@ -819,7 +825,7 @@ engine::component::TileInfo engine::scene::LevelLoader::getTileInByGid(int gid) 
                     static_cast<float>(tile_json.value("width",image_width)),
                     static_cast<float>(tile_json.value("height",image_height))
                 };
-                render::Sprite sprite(texture_id,texture_rect);
+                render::Sprite sprite(texture_id,texture_rect,is_flip);
                 auto tile_type = getTileType(tile_json);
                 return {sprite,tile_type};
             }
@@ -882,3 +888,5 @@ bool engine::scene::LevelLoader::isAnimationObject(int gid) {
 	if (tileset.contains("class") && tileset["class"].get<std::string>() == "animation") return true;
 	return false;
 }
+
+

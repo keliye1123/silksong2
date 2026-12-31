@@ -328,7 +328,31 @@
          "id":52,
          "image":"..\/..\/images\/MossHole\/Environment\/mosshole_bone_a.png",
          "imageheight":75,
-         "imagewidth":195
+         "imagewidth":195,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":39.101097224667,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":182.937276301121,
+                     "x":5.7853664260987,
+                     "y":7.58082497212932
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":53,
@@ -340,7 +364,31 @@
          "id":54,
          "image":"..\/..\/images\/MossHole\/Environment\/mosshole_bone_b.png",
          "imageheight":300,
-         "imagewidth":190
+         "imagewidth":190,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":64,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":143,
+                     "x":14,
+                     "y":17.75
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":55,
@@ -352,7 +400,31 @@
          "id":56,
          "image":"..\/..\/images\/MossHole\/Environment\/mosshole_bone_c.png",
          "imageheight":360,
-         "imagewidth":195
+         "imagewidth":195,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":64.75,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":151.25,
+                     "x":17,
+                     "y":10
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":57,
@@ -364,7 +436,31 @@
          "id":58,
          "image":"..\/..\/images\/MossHole\/Environment\/mosshole_bone_d.png",
          "imageheight":400,
-         "imagewidth":165
+         "imagewidth":165,
+         "objectgroup":
+            {
+             "draworder":"index",
+             "id":2,
+             "name":"",
+             "objects":[
+                    {
+                     "height":69.5,
+                     "id":1,
+                     "name":"",
+                     "opacity":1,
+                     "rotation":0,
+                     "type":"",
+                     "visible":true,
+                     "width":132.75,
+                     "x":14.25,
+                     "y":10.25
+                    }],
+             "opacity":1,
+             "type":"objectgroup",
+             "visible":true,
+             "x":0,
+             "y":0
+            }
         }, 
         {
          "id":59,

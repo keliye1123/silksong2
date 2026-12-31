@@ -4,6 +4,9 @@
     ],
     "file.lastUsedOpenFilter": "全部文件 (*)",
     "fileStates": {
+        "": {
+            "scaleInDock": 1
+        },
         "Animations/grass2.tsj": {
             "dynamicWrapping": false,
             "scaleInDock": 1,
@@ -17,7 +20,7 @@
         "Animations/grass_0.tsj": {
             "dynamicWrapping": false,
             "scaleInDock": 1,
-            "scaleInEditor": 1.5
+            "scaleInEditor": 0.33
         },
         "Animations/grass_1.tsj": {
             "dynamicWrapping": false,
@@ -27,7 +30,7 @@
         "Animations/stream.tsj": {
             "dynamicWrapping": false,
             "scaleInDock": 1,
-            "scaleInEditor": 1
+            "scaleInEditor": 0.33
         },
         "BackGround.tsj": {
             "dynamicWrapping": true,
@@ -45,13 +48,14 @@
             "scale": 3,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 160.5,
-                "y": 164.16666666666669
+                "x": 454.66666666666663,
+                "y": 166.16666666666669
             }
         },
         "D:/my_space/game/SunnyLand/assets/maps/prop.tsj": {
             "dynamicWrapping": true,
-            "scaleInDock": 1
+            "scaleInDock": 0.5,
+            "scaleInEditor": 0.33
         },
         "D:/my_space/game/SunnyLand/assets/maps/tileset.tsj": {
             "dynamicWrapping": false,
@@ -61,7 +65,7 @@
         "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj": {
             "dynamicWrapping": true,
             "scaleInDock": 1,
-            "scaleInEditor": 0.5
+            "scaleInEditor": 0.33
         },
         "D:/my_space/game/hk_game2/assets/maps/effect.tsj": {
             "dynamicWrapping": false,
@@ -98,12 +102,12 @@
         "Environment.tsj": {
             "dynamicWrapping": true,
             "scaleInDock": 0.125,
-            "scaleInEditor": 0.125
+            "scaleInEditor": 0.25
         },
         "PlatForm.tsj": {
             "dynamicWrapping": true,
             "scaleInDock": 0.5,
-            "scaleInEditor": 0.75
+            "scaleInEditor": 0.33
         },
         "action1.tsj": {
             "scaleInDock": 1,
@@ -111,16 +115,31 @@
         },
         "scene1.tmj": {
             "expandedObjectLayers": [
-                2,
                 7,
-                4,
-                6
+                6,
+                2,
+                4
             ],
             "scale": 1,
-            "selectedLayer": 4,
+            "selectedLayer": 0,
             "viewCenter": {
-                "x": 1462.5,
-                "y": 1067.5
+                "x": 103,
+                "y": 461.5
+            }
+        },
+        "scene2.tmj": {
+            "expandedObjectLayers": [
+                7,
+                8,
+                6,
+                2,
+                9
+            ],
+            "scale": 1,
+            "selectedLayer": 5,
+            "viewCenter": {
+                "x": -1759,
+                "y": -31.5
             }
         }
     },
@@ -129,24 +148,28 @@
     "map.tileHeight": 36,
     "map.width": 40,
     "openFiles": [
-        "scene1.tmj",
-        "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj"
+        "scene2.tmj",
+        "PlatForm.tsj",
+        "Environment.tsj",
+        "BackGround.tsj",
+        "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj",
+        "scene1.tmj"
     ],
     "project": "scene1.tiled-project",
     "property.type": "bool",
     "recentFiles": [
-        "D:/my_space/game/SunnyLand/assets/maps/level1.tmj",
+        "scene2.tmj",
+        "PlatForm.tsj",
+        "Environment.tsj",
+        "BackGround.tsj",
         "D:/my_space/game/hk_game2/assets/maps/Player/Animations/action.tsj",
         "scene1.tmj",
-        "D:/my_space/game/hk_game2/assets/maps/title1.tmj",
-        "D:/my_space/game/hk_game2/assets/maps/effect.tsj",
-        "Animations/stream.tsj",
-        "Animations/grass3.tsj",
-        "Animations/grass2.tsj",
-        "Animations/grass_1.tsj",
+        "D:/my_space/game/SunnyLand/assets/maps/prop.tsj",
+        "D:/my_space/game/SunnyLand/assets/maps/level1.tmj",
         "Animations/grass_0.tsj",
-        "BackGround.tsj",
-        "Environment.tsj"
+        "Animations/stream.tsj",
+        "D:/my_space/game/hk_game2/assets/maps/title1.tmj",
+        "D:/my_space/game/hk_game2/assets/maps/effect.tsj"
     ],
     "resizeMap.removeObjects": false,
     "tileset.lastUsedFormat": "json",
